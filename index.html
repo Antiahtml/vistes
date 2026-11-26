@@ -67,6 +67,22 @@ main{padding:18px}
 .pcard .meta{display:flex;justify-content:space-between;gap:6px;align-items:center}
 .pcard .name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pcard .actions{display:flex;gap:4px;flex-wrap:wrap}
+#doc-preview [data-rp]{cursor:context-menu}
+#doc-preview [data-rp]:hover{outline:2px dashed #2f5fa8;outline-offset:2px;border-radius:4px}
+.ctxmenu{position:fixed;z-index:1000;display:none;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;min-width:260px}
+.ctxmenu.on{display:flex}
+.ctxmenu button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:7px;font-weight:600}
+.ctxmenu button:hover{background:var(--accent-soft)}
+.rpswap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;max-height:60vh;overflow:auto}
+.rpswap.lib{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.rpswap button{border:2px solid var(--line);background:#fbf8f1;border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rpswap button:hover{border-color:var(--accent)}
+.rpswap .th{height:130px;width:100%;display:flex;align-items:center;justify-content:center}
+.rpswap.lib .th{height:90px}
+.rpswap .th svg{max-width:100%;max-height:100%}
+.rpswap span{font-size:12px;font-weight:600}
+.gen-box{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 8px;border:1px dashed var(--line);border-radius:10px}
+.gen-lvl{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 .badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:#efe8da;color:var(--muted);white-space:nowrap}
 .badge.exam{background:#f6e3d9;color:var(--accent)}
 .badge.l1{background:#e3f1e6;color:var(--ok)}
@@ -185,6 +201,36 @@ dialog::backdrop{background:rgba(40,30,20,.35)}
 .teo table{flex:1;border-collapse:collapse;font-size:9.5pt}
 .teo th,.teo td{border:.3mm solid #555;padding:1.5mm 2mm;height:15mm;text-align:left}
 .teo th{height:auto;background:#eee}
+.rp-h{display:flex;align-items:center;gap:3mm;font-size:13pt;font-weight:700;border-bottom:.6mm solid #333;padding-bottom:1mm;margin:2mm 0 2mm}
+.rp-h .n{display:inline-flex;align-items:center;justify-content:center;width:8mm;height:8mm;border-radius:50%;background:#111;color:#fff;font-size:11pt}
+.rp-expl{display:flex;gap:5mm;align-items:center}
+.rp-expl .tx{flex:1}
+.rp-expl p{margin:0 0 1.6mm}
+.rp-expl .fig{display:flex;gap:4mm;align-items:center}
+.rp-tex{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.rp-exrow{display:grid;grid-template-columns:34px 1fr 110px 72px 30px;gap:6px;align-items:center}
+.rp-exrow select{width:100%}
+.rp-tex > .btn{align-self:flex-start}
+.rp-solved.rp-remind{border-color:#2f5fa8;background:#f4f7fc}
+.rp-solved.rp-remind .rp-tag{background:#2f5fa8}
+.rp-rtx{margin:0 0 1mm;font-size:9.5pt}
+.rp-cap{display:flex;flex-direction:column;align-items:center;font-size:8pt;color:#555}
+.rp-solved{border:.4mm solid #2e7d4f;border-radius:2mm;padding:2mm 3mm;background:#f6fbf7}
+.rp-solved.s1{border-bottom:0;border-radius:2mm 2mm 0 0;padding-bottom:1mm}
+.rp-solved.s2{border-top:0;border-bottom:0;border-radius:0;margin-top:-4mm;padding-top:1mm;padding-bottom:1mm}
+.rp-solved.s3{border-top:0;border-radius:0 0 2mm 2mm;margin-top:-4mm;padding-top:1mm}
+.rp-solved.rp-end{border-bottom:.4mm solid #2e7d4f;border-bottom-left-radius:2mm;border-bottom-right-radius:2mm}
+.rp-solved.rp-start{border-top:.4mm solid #2e7d4f;border-top-left-radius:2mm;border-top-right-radius:2mm;margin-top:0}
+.rp-tag{display:inline-block;font-size:8.5pt;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:#2e7d4f;border-radius:1mm;padding:.4mm 2.5mm;margin-bottom:1.5mm}
+.rp-tag.you{background:#a8402c}
+.rp-how{font-size:9.5pt}
+.rp-colrow{display:flex;gap:5mm;align-items:center;border-top:.3mm dashed #9bc4a9;margin-top:2mm;padding-top:2mm}
+.rp-coltx{flex:1;font-size:9pt}
+.rp-coltx p{margin:1mm 0}
+.rp-coltx ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1mm}
+.rp-coltx li{display:flex;gap:2mm;align-items:flex-start}
+.rp-coltx li i{flex:none;width:6mm;height:4mm;border:.3mm solid #333;border-radius:1mm;margin-top:.5mm}
+.rp-how ol{margin:1mm 0 0;padding-left:6mm}
 
 @media print{
   @page{size:A4;margin:0}
@@ -231,6 +277,7 @@ dialog::backdrop{background:rgba(40,30,20,.35)}
     <div class="toolbar">
       <button class="btn primary" id="btn-new-fitxa">＋ <span data-i18n="newFicha">Nova fitxa</span></button>
       <button class="btn primary" id="btn-new-exam">＋ <span data-i18n="newExam">Nou examen</span></button>
+      <button class="btn primary" id="btn-new-repas">＋ <span data-i18n="newRepas">Nou dossier de repàs</span></button>
     </div>
     <div id="docs-list" class="grid-cards"></div>
   </section>
@@ -240,6 +287,12 @@ dialog::backdrop{background:rgba(40,30,20,.35)}
     <div id="pieces-lib">
       <div class="toolbar">
         <button class="btn primary" id="btn-new-piece">＋ <span data-i18n="newPiece">Nova peça</span></button>
+        <span class="gen-box">
+          <button class="btn" id="btn-rand-piece">🎲 <span data-i18n="randPiece">Peça aleatòria</span></button>
+          <button class="btn" id="btn-rand-batch">🎲 <span data-i18n="randBatch">Generar lot de</span></button>
+          <select id="gen-count" style="width:auto"><option>3</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select>
+          <label class="gen-lvl"><span data-i18n="level">Nivell</span> <select id="gen-level" style="width:auto"><option value="1" data-i18n="lvl1">Fàcil</option><option value="2" data-i18n="lvl2" selected>Mitjà</option><option value="3" data-i18n="lvl3">Difícil</option></select></label>
+        </span>
         <select id="lib-filter" style="width:auto"><option value="" data-i18n="allLevels">Tots els nivells</option><option value="1" data-i18n="lvl1">Fàcil</option><option value="2" data-i18n="lvl2">Mitjà</option><option value="3" data-i18n="lvl3">Difícil</option></select>
         <input type="text" id="lib-search" style="width:220px" data-i18n-ph="search">
       </div>
@@ -265,6 +318,7 @@ dialog::backdrop{background:rgba(40,30,20,.35)}
         <hr class="sep">
         <div class="ed-tools">
           <div class="row"><button class="btn" id="ed-undo">↶ <span data-i18n="undo">Desfer</span></button><button class="btn" id="ed-redo">↷ <span data-i18n="redo">Refer</span></button></div>
+          <button class="btn" id="ed-random">🎲 <span data-i18n="randAnother">Una altra aleatòria</span></button>
           <button class="btn" id="ed-rot">⟳ <span data-i18n="rotate">Girar 90°</span></button>
           <button class="btn" id="ed-mirror">⇋ <span data-i18n="mirror">Mirall</span></button>
           <button class="btn" id="ed-reset">⌖ <span data-i18n="resetView">Centrar vista</span></button>
@@ -346,6 +400,20 @@ dialog::backdrop{background:rgba(40,30,20,.35)}
   <label class="check" id="exp-modelb-wrap"><input type="checkbox" id="exp-modelb"><span data-i18n="modelB">Afegir model B</span></label>
   <p class="small muted" data-i18n="printHint"></p>
   <div class="dlg-actions"><button class="btn" value="cancel" id="exp-cancel" data-i18n="cancel">Cancel·lar</button><button class="btn primary" id="exp-go" data-i18n="exportPdf">Generar PDF</button></div>
+</div></dialog>
+
+<!-- variants dialog -->
+<div id="rp-ctx" class="ctxmenu"><button type="button" data-act="similar">🎲 <span data-i18n="rpSwapSimilar">Canviar per una de semblant</span></button><button type="button" data-act="lib">📚 <span data-i18n="rpSwapLib">Triar una peça de la biblioteca</span></button></div>
+<dialog id="dlg-rpswap"><div class="dlg" style="min-width:min(560px,90vw)">
+  <h2 data-i18n="rpSwapTitle">Tria la peça nova</h2>
+  <div id="rpswap-list" class="rpswap"></div>
+  <div class="dlg-actions"><button class="btn" id="rpswap-more">🎲 <span data-i18n="rpSwapMore">Unes altres 3</span></button><button class="btn" id="rpswap-cancel" data-i18n="cancel">Cancel·lar</button></div>
+</div></dialog>
+<dialog id="dlg-var"><div class="dlg">
+  <h2 data-i18n="varTitle">Crear versions de la peça</h2>
+  <p class="small muted" data-i18n="varText"></p>
+  <div class="field"><span data-i18n="varCount">Quantes versions</span><select id="var-count"><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option><option>10</option></select></div>
+  <div class="dlg-actions"><button class="btn" id="var-cancel" data-i18n="cancel">Cancel·lar</button><button class="btn primary" id="var-go" data-i18n="create">Crear</button></div>
 </div></dialog>
 
 <!-- welcome dialog -->
@@ -807,9 +875,11 @@ function isoSVG(geo, o = {}){
   if (o.arrows){
     const b = geo.bbox, xc = (b.min[0] + b.max[0]) / 2, yc = (b.min[1] + b.max[1]) / 2, z0 = b.min[2] + 0.3;
     let top = Infinity, sx = 0; pts.forEach(p => { if (p[1] < top) top = p[1]; }); sx = (V.f([xc, yc, 0]))[0];
-    arrows.push({ head: [sx - 0.5, top - 0.3], tail: [sx - 0.5, top - 1.5], label: o.letters ? 'B' : t('aP', lang), lp: [sx - 0.5, top - 1.75], rot: 0, anchor: 'middle' });
-    arrows.push({ head: V.f([xc, b.min[1] - 0.35, z0]), tail: V.f([xc, b.min[1] - 1.6, z0]), label: o.letters ? 'C' : t('aA', lang), lp: V.f([xc, b.min[1] - 1.85, z0]), rot: o.letters ? 0 : 30, anchor: 'start' });
-    arrows.push({ head: V.f([b.min[0] - 0.35, yc, z0]), tail: V.f([b.min[0] - 1.6, yc, z0]), label: o.letters ? 'A' : t('aF', lang), lp: V.f([b.min[0] - 1.85, yc, z0]), rot: o.letters ? 0 : -30, anchor: 'end' });
+    // compact: fletxes més curtes i enganxades a la peça (dossier de repàs)
+    const [g0, g1, g2] = o.compact ? [0.15, 0.8, 0.98] : [0.35, 1.6, 1.85], k = o.compact ? 0.9 : 1;
+    arrows.push({ head: [sx - 0.5, top - g0 * 0.85 * k], tail: [sx - 0.5, top - (g1 - 0.1) * k], label: o.letters ? 'B' : t('aP', lang), lp: [sx - 0.5, top - (g2 - 0.1) * k], rot: 0, anchor: 'middle' });
+    arrows.push({ head: V.f([xc, b.min[1] - g0, z0]), tail: V.f([xc, b.min[1] - g1, z0]), label: o.letters ? 'C' : t('aA', lang), lp: V.f([xc, b.min[1] - g2, z0]), rot: o.letters ? 0 : 30, anchor: 'start' });
+    arrows.push({ head: V.f([b.min[0] - g0, yc, z0]), tail: V.f([b.min[0] - g1, yc, z0]), label: o.letters ? 'A' : t('aF', lang), lp: V.f([b.min[0] - g2, yc, z0]), rot: o.letters ? 0 : -30, anchor: 'end' });
     arrows.forEach(a => {
       pts.push(a.head, a.tail, a.lp);
       const len = a.label.length * fs * 0.68, r = a.rot * Math.PI / 180, dir = a.anchor === 'end' ? -1 : 1;
@@ -830,7 +900,8 @@ function isoSVG(geo, o = {}){
     const c = faceFill(poly.n, fill);
     body += `<polygon points="${poly.pts.map(p => V.f(p).map(f2).join(',')).join(' ')}" fill="${c}" stroke="${c}" stroke-width="${f2(sw*0.5)}" stroke-linejoin="round"/>`;
   }
-  if (guides.length) body += `<g stroke="#858585" stroke-width="${f2(sw*0.5)}" stroke-dasharray="${f2(1.3/scale)} ${f2(1/scale)}">` + guides.map(([A, B]) => `<line x1="${f2(A[0])}" y1="${f2(A[1])}" x2="${f2(B[0])}" y2="${f2(B[1])}"/>`).join('') + '</g>';
+  // guies grises i fines (0,15 mm), perquè impreses no es confonguin amb les arestes
+  if (guides.length) body += `<g stroke="#b4b4b4" stroke-width="${f2(0.15/scale)}" stroke-dasharray="${f2(1.2/scale)} ${f2(1.1/scale)}">` + guides.map(([A, B]) => `<line x1="${f2(A[0])}" y1="${f2(A[1])}" x2="${f2(B[0])}" y2="${f2(B[1])}"/>`).join('') + '</g>';
   const segs = visibleSegments(geo, 'iso').filter(s => s.vis);
   body += `<g stroke="${fill === 'color' ? '#5a1010' : '#1a1a1a'}" stroke-width="${f2(sw)}" stroke-linecap="round">` + segs.map(s => `<line x1="${f2(s.A[0])}" y1="${f2(s.A[1])}" x2="${f2(s.B[0])}" y2="${f2(s.B[1])}"/>`).join('') + '</g>';
   if (o.arrows){
@@ -879,8 +950,9 @@ function gridSVG(geo, o){
     let l = '';
     for (let i = 0; i <= w; i++) l += `<line x1="${f2(x + i)}" y1="${f2(y)}" x2="${f2(x + i)}" y2="${f2(y + h)}"/>`;
     for (let j = 0; j <= h; j++) l += `<line x1="${f2(x)}" y1="${f2(y + j)}" x2="${f2(x + w)}" y2="${f2(y + j)}"/>`;
-    body += `<g stroke="#8d97a3" stroke-width="${f2(0.2 / c)}" stroke-dasharray="${f2(1.1 / c)} ${f2(0.8 / c)}">${l}</g>`;
-    if (o.show[v]) body += linesSVG(localView(geo, v), x, y, sw, o.hidden);
+    // quadrícula fluixa (gris clar, 0,15 mm): el llapis de l'alumnat s'ha de distingir bé a sobre
+    body += `<g stroke="#c3c8ce" stroke-width="${f2(0.15 / c)}" stroke-dasharray="${f2(1 / c)} ${f2(1 / c)}">${l}</g>`;
+    if (o.show[v]){ if (o.fill) body += viewFills(geo, v, x, y); body += linesSVG(localView(geo, v), x, y, sw, o.hidden); }
   }
   const L = { alzado: t('vA', lang), planta: t('vP', lang), perfil: t('vFs', lang) };
   let names = '';
@@ -892,6 +964,16 @@ function gridSVG(geo, o){
   if (names) body += `<g font-family="Helvetica,Arial,sans-serif" font-size="${f2(fs)}" fill="#6b7480">${names}</g>`;
   const pad = sw;
   return svgWrap(-pad, -pad, W + 2*pad, H + 2*pad, c, body, o.fluid);
+}
+// Cares d'una vista pintades amb el color de la seva classe (el mateix color que a la perspectiva)
+function viewFills(geo, view, ox, oy){
+  const V = VIEWS[view], b = geo.bbox;
+  const off = { alzado: [-b.min[0], b.max[2]], planta: [-b.min[0], b.max[1]], perfil: [b.max[1], b.max[2]] }[view];
+  const front = geo.tris.filter(tr => dot(tr.n, V.d) > 1e-6).map(tr => ({ pts: tr.p, n: tr.n, d: tr.d }));
+  return bspOrder(bspBuild(front), V.d, []).map(poly => {
+    const c = faceFill(poly.n, 'color');
+    return `<polygon points="${poly.pts.map(p => { const q = V.f(p); return f2(q[0] + off[0] + ox) + ',' + f2(q[1] + off[1] + oy); }).join(' ')}" fill="${c}" stroke="${c}" stroke-width="0.02" stroke-linejoin="round"/>`;
+  }).join('');
 }
 function singleViewSVG(geo, view){
   const segs = localView(geo, view);
@@ -956,6 +1038,280 @@ function samplePieces(){
 Object.assign(T, {
   sample1:['Torre amb tall','Torre con corte','Torre con corte'], sample2:['Bloc amb rampa','Bloque con rampa','Bloque con rampla'],
   sample3:['Esglaons inclinats','Escalones inclinados','Chanzos inclinados'], sample4:['Peça combinada','Pieza combinada','Peza combinada'],
+});
+
+/* =====================================================================
+   GENERADOR DE PECES ALEATÒRIES I VERSIONS
+   Patró de llibre de text: blocs esglaonats sense voladissos (cada columna és una pila de cubs)
+   que pugen cap al fons i cap a la dreta, de manera que en perspectiva es veu tot.
+   Talls típics, sempre en cares que es veuen en perspectiva: rampa (cap endavant o cap a
+   l'esquerra, d'1 o 2 cubs), cantonada retallada i xamfrà vertical.
+   ===================================================================== */
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const GEN = {
+  1: { N: [3], H: [2, 3], cubes: [5, 14], steps: [2, 7], cuts: [0, 0, 1], kinds: ['ramp'] },
+  2: { N: [3, 4], H: [3], cubes: [7, 22], steps: [3, 10], cuts: [1, 1, 2], kinds: ['ramp', 'ramp', 'vert', 'corner'] },
+  3: { N: [4], H: [3, 4], cubes: [10, 30], steps: [4, 11], cuts: [2, 2, 3], kinds: ['ramp', 'ramp2', 'corner', 'corner', 'vert'] },
+};
+const hAt = (h, x, y) => (x >= 0 && y >= 0 && x < h.length && y < h.length) ? h[x][y] : 0;
+function heightMap(cubes, N){
+  const h = Array.from({ length: N }, () => Array(N).fill(0)), c = Array.from({ length: N }, () => Array(N).fill(0));
+  cubes.forEach(([x, y, z]) => { h[x][y] = Math.max(h[x][y], z + 1); c[x][y]++; });
+  return { h, ok: h.every((col, x) => col.every((v, y) => v === c[x][y])) };
+}
+function cubesOfHeights(h){ const r = []; h.forEach((col, x) => col.forEach((v, y) => { for (let z = 0; z < v; z++) r.push([x, y, z]); })); return r; }
+function footBox(h){ // [x0, x1, y0, y1] (inclosos) de les columnes amb cubs
+  const b = [Infinity, -Infinity, Infinity, -Infinity];
+  h.forEach((col, x) => col.forEach((v, y) => { if (v){ b[0] = Math.min(b[0], x); b[1] = Math.max(b[1], x); b[2] = Math.min(b[2], y); b[3] = Math.max(b[3], y); } }));
+  return b;
+}
+function monoProps(h, b){
+  const p = { incX: true, decX: true, incY: true, decY: true };
+  for (let x = b[0]; x <= b[1]; x++) for (let y = b[2]; y <= b[3]; y++){
+    if (x < b[1]){ if (h[x][y] > h[x+1][y]) p.incX = false; if (h[x][y] < h[x+1][y]) p.decX = false; }
+    if (y < b[3]){ if (h[x][y] > h[x][y+1]) p.incY = false; if (h[x][y] < h[x][y+1]) p.decY = false; }
+  }
+  return p;
+}
+function footConnected(h){
+  const cells = []; h.forEach((col, x) => col.forEach((v, y) => { if (v) cells.push(x + ',' + y); }));
+  if (!cells.length) return false;
+  const seen = new Set([cells[0]]), st = [cells[0]];
+  while (st.length){ const [x, y] = st.pop().split(',').map(Number);
+    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const k = (x+dx) + ',' + (y+dy); if (hAt(h, x+dx, y+dy) && !seen.has(k)){ seen.add(k); st.push(k); } } }
+  return seen.size === cells.length;
+}
+function cubesConnected(cubes){
+  if (!cubes.length) return false;
+  const all = new Set(cubes.map(c => c.join(','))), seen = new Set([cubes[0].join(',')]), st = [cubes[0]];
+  while (st.length){ const [x, y, z] = st.pop();
+    for (const [dx, dy, dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){ const q = [x+dx, y+dy, z+dz], k = q.join(','); if (all.has(k) && !seen.has(k)){ seen.add(k); st.push(q); } } }
+  return seen.size === all.size;
+}
+const cubesBox = cubes => JSON.stringify([0, 1, 2].map(k => [Math.min(...cubes.map(c => c[k])), Math.max(...cubes.map(c => c[k]))]));
+const pieceKey = p => JSON.stringify([p.cubes.map(c => c.join(',')).sort(), p.cuts.map(c => JSON.stringify([c.pts, c.box, c.side])).sort()]);
+// Alçades que pugen cap al fons (+y) i cap a la dreta (+x), amb pocs esglaons
+function genHeights(W, D, Hm, N){
+  const h = Array.from({ length: N }, () => Array(N).fill(0));
+  for (let x = 0; x < W; x++) for (let y = 0; y < D; y++){
+    const lo = Math.max(x ? h[x-1][y] : 0, y ? h[x][y-1] : 0);
+    let v = lo;
+    if (!x && !y) v = Math.random() < .3 ? 0 : 1;
+    else if (Math.random() < .3) v = lo + (Math.random() < .2 ? 2 : 1);
+    h[x][y] = Math.min(Hm, v);
+  }
+  h[W-1][D-1] = Hm;
+  return h;
+}
+function stepCount(h, b){
+  let s = 0;
+  for (let x = b[0]; x <= b[1]; x++) for (let y = b[2]; y <= b[3]; y++){
+    if (x < b[1] && h[x][y] !== h[x+1][y]) s++;
+    if (y < b[3] && h[x][y] !== h[x][y+1]) s++;
+  }
+  return s;
+}
+// Talls possibles sobre un mapa d'alçades. Cada un porta les cel·les que ocupa per no encavalcar-se.
+function cutCandidates(h){
+  const N = h.length, H = (x, y) => hAt(h, x, y), C = { ramp: [], ramp2: [], corner: [], vert: [], rampB: [], cornerB: [], vertB: [], rampF: [], rampL: [], rampBF: [], rampBR: [] };
+  const zmax = Math.max(...h.flat());
+  const cellsOf = (a, b) => { const r = []; for (let x = a[0]; x < b[0]; x++) for (let y = a[1]; y < b[1]; y++) for (let z = a[2]; z < b[2]; z++) r.push(x + ',' + y + ',' + z); return r; };
+  // also: una segona llista on també va el tall (rampes separades per direcció, per als temes del dossier)
+  const add = (kind, pts, box, rm, w = 1, also) => { const c = { cut: mkCut(pts, box, rm), cells: cellsOf(...box), w }; C[kind].push(c); if (also) C[also].push(c); };
+  for (const k of [1, 2]){
+    const kind = k === 1 ? 'ramp' : 'ramp2';
+    for (let z = 0; z + k <= zmax; z++){
+      // rampa cap endavant (baixa cap a −y): trams de x consecutius
+      for (let y = 0; y < N; y++){
+        const ok = x => { for (let d = 0; d < k; d++) if (H(x, y + d) !== z + k) return false; return H(x, y - 1) <= z; };
+        let run = [];
+        for (let x = 0; x <= N; x++){
+          if (x < N && ok(x)){ run.push(x); continue; }
+          if (!run.length) continue;
+          const f = (x0, x1, w) => add(kind, [[x0, y + k, z + k], [x1, y + k, z + k], [x0, y, z]], [[x0, y, z], [x1, y + k, z + k]], [x0, y, z + k], w, 'rampF');
+          f(run[0], run[run.length - 1] + 1, 6);
+          if (run.length > 1) run.forEach(x0 => f(x0, x0 + 1, 1));
+          run = [];
+        }
+      }
+      // rampa cap a l'esquerra (baixa cap a −x): trams de y consecutius
+      for (let x = 0; x < N; x++){
+        const ok = y => { for (let d = 0; d < k; d++) if (H(x + d, y) !== z + k) return false; return H(x - 1, y) <= z; };
+        let run = [];
+        for (let y = 0; y <= N; y++){
+          if (y < N && ok(y)){ run.push(y); continue; }
+          if (!run.length) continue;
+          const f = (y0, y1, w) => add(kind, [[x + k, y0, z + k], [x + k, y1, z + k], [x, y0, z]], [[x, y0, z], [x + k, y1, z + k]], [x, y0, z + k], w, 'rampL');
+          f(run[0], run[run.length - 1] + 1, 6);
+          if (run.length > 1) run.forEach(y0 => f(y0, y0 + 1, 1));
+          run = [];
+        }
+      }
+    }
+  }
+  // Variants «B»: el tall mira cap enrere o cap a la dreta, i des de davant o des de l'esquerra queda amagat
+  // (surten línies ocultes). Rampes d'1 cub que baixen cap a +y (enrere) o cap a +x (dreta).
+  for (let z = 0; z + 1 <= zmax; z++){
+    for (let y = 0; y < N; y++){
+      let run = [];
+      for (let x = 0; x <= N; x++){
+        if (x < N && H(x, y) === z + 1 && H(x, y + 1) <= z){ run.push(x); continue; }
+        if (!run.length) continue;
+        const x0 = run[0], x1 = run[run.length - 1] + 1;
+        add('rampB', [[x0, y, z + 1], [x1, y, z + 1], [x0, y + 1, z]], [[x0, y, z], [x1, y + 1, z + 1]], [x0, y + 1, z + 1], 1, 'rampBF');
+        run = [];
+      }
+    }
+    for (let x = 0; x < N; x++){
+      let run = [];
+      for (let y = 0; y <= N; y++){
+        if (y < N && H(x, y) === z + 1 && H(x + 1, y) <= z){ run.push(y); continue; }
+        if (!run.length) continue;
+        const y0 = run[0], y1 = run[run.length - 1] + 1;
+        add('rampB', [[x, y0, z + 1], [x, y1, z + 1], [x + 1, y0, z]], [[x, y0, z], [x + 1, y1, z + 1]], [x + 1, y0, z + 1], 1, 'rampBR');
+        run = [];
+      }
+    }
+  }
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++){
+    const v = H(x, y), z = v - 1; if (!v) continue;
+    const box = [[x, y, z], [x + 1, y + 1, z + 1]];
+    // cantonada de dalt retallada: davant-esquerra (es veu a les tres vistes) i les altres tres (B)
+    if (H(x - 1, y) <= z && H(x, y - 1) <= z) add('corner', [[x + 1, y, z + 1], [x, y + 1, z + 1], [x, y, z]], box, [x, y, z + 1]);
+    if (H(x + 1, y) <= z && H(x, y - 1) <= z) add('cornerB', [[x, y, z + 1], [x + 1, y + 1, z + 1], [x + 1, y, z]], box, [x + 1, y, z + 1]);
+    if (H(x - 1, y) <= z && H(x, y + 1) <= z) add('cornerB', [[x + 1, y + 1, z + 1], [x, y, z + 1], [x, y + 1, z]], box, [x, y + 1, z + 1]);
+    if (H(x + 1, y) <= z && H(x, y + 1) <= z) add('cornerB', [[x, y + 1, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z]], box, [x + 1, y + 1, z + 1]);
+    // xamfrà vertical d'una columna aïllada per aquests dos costats: davant-esquerra i les altres tres (B)
+    const col = [[x, y, 0], [x + 1, y + 1, v]];
+    if (!H(x - 1, y) && !H(x, y - 1)) add('vert', [[x + 1, y, 0], [x, y + 1, 0], [x + 1, y, v]], col, [x, y, 0]);
+    if (!H(x + 1, y) && !H(x, y + 1)) add('vertB', [[x + 1, y, 0], [x, y + 1, 0], [x + 1, y, v]], col, [x + 1, y + 1, 0]);
+    if (!H(x + 1, y) && !H(x, y - 1)) add('vertB', [[x, y, 0], [x + 1, y + 1, 0], [x, y, v]], col, [x + 1, y, 0]);
+    if (!H(x - 1, y) && !H(x, y + 1)) add('vertB', [[x, y, 0], [x + 1, y + 1, 0], [x, y, v]], col, [x, y + 1, 0]);
+  }
+  return C;
+}
+function pickCuts(h, n, kinds, must){
+  if (!n) return [];
+  const C = cutCandidates(h), used = new Set(), out = [], times = {};
+  const MAX = { ramp: 2, ramp2: 1, corner: 1, vert: 1, rampB: 1, cornerB: 1, vertB: 1, rampF: 2, rampL: 2, rampBF: 1, rampBR: 1 }; // per no carregar massa la peça
+  for (let i = 0; i < n; i++){
+    const free = k => (times[k] || 0) < MAX[k] ? C[k].filter(c => !c.cells.some(q => used.has(q))) : [];
+    const kind = i === 0 && must ? (free(must).length ? must : null) : shuffle(kinds.slice()).find(k => free(k).length);
+    if (!kind) break;
+    const list = free(kind);
+    let r = Math.random() * list.reduce((s, c) => s + c.w, 0), c = list[0];
+    for (const o of list){ r -= o.w; if (r <= 0){ c = o; break; } }
+    out.push(c.cut); c.cells.forEach(q => used.add(q)); times[kind] = (times[kind] || 0) + 1;
+  }
+  return out;
+}
+// Peça vàlida: té volum i cada tall treu alguna cosa
+function validPiece(p){
+  const vol = cuts => { const m = buildManifold(p.cubes, cuts); if (!m) return 0; const v = m.volume(); m.delete(); return v; };
+  const base = vol(p.cuts);
+  if (base < 1) return false;
+  for (let i = 0; i < p.cuts.length; i++) if (vol(p.cuts.filter((_, j) => j !== i)) - base < 0.1) return false;
+  return !!getGeo(p);
+}
+function generatePiece(level){ return generateFrom({ ...(GEN[level] || GEN[2]), level }); }
+// S: {N:[…], H:[…], cubes:[min,max], steps:[min,max], cuts:[nombres possibles], kinds, must (tipus de tall obligatori), minLevels, level}
+// A la perspectiva s'ha de veure la cara de dalt de cada columna (si més no un tros):
+// si una part queda tapada del tot per una altra, l'alumne no la pot veure.
+function topsVisible(p){
+  const g = getGeo(p); if (!g) return false;
+  const { h } = heightMap(p.cubes, p.N);
+  for (let x = 0; x < p.N; x++) for (let y = 0; y < p.N; y++)
+    if (h[x][y] && [[.5, .5], [.15, .15], [.85, .15], [.15, .85], [.85, .85]].every(([u, v]) => occluded(g, [x + u, y + v, h[x][y] + 1e-3], VIEWS.iso.d))) return false;
+  return true;
+}
+function generateFrom(S){
+  const L = S, level = S.level || 2;
+  for (let tries = 0; tries < 400; tries++){
+    const N = L.N[rnd(L.N.length)], Hm = L.H[rnd(L.H.length)];
+    const W = N, D = N > 2 && Math.random() < .5 ? N - 1 : N;
+    let h = genHeights(W, D, Hm, N);
+    if (!h[W-1][0] || !h[0][D-1]) continue; // ha d'ocupar tota l'amplada i tota la fondària
+    const b = [0, W - 1, 0, D - 1], cubes = cubesOfHeights(h), st = stepCount(h, b);
+    if (cubes.length < L.cubes[0] || cubes.length > L.cubes[1] || st < L.steps[0] || st > L.steps[1]) continue;
+    if (new Set(h.flat().filter(Boolean)).size < (L.minLevels ?? 2)) continue;
+    if (L.mirror) h = h.map((_, x) => h[W - 1 - x]); // més alta a l'esquerra: surten línies ocultes al perfil
+    const nc = L.cuts[rnd(L.cuts.length)], cuts = pickCuts(h, nc, L.kinds, L.must);
+    if (cuts.length < nc) continue;
+    const p = { ...newPiece(), level, N, H: Hm, cubes: cubesOfHeights(h), cuts };
+    if (validPiece(p) && topsVisible(p)) return p;
+  }
+  return null;
+}
+// Versions d'una peça: la mateixa mida (caixa contenidora) amb alguns cubs o talls canviats
+function pieceVariants(src, count, avoid = new Set(), kinds = null){
+  const L = GEN[src.level] || GEN[2], N = src.N;
+  const { h: h0, ok } = heightMap(src.cubes, N);
+  const fb = footBox(h0), mono0 = monoProps(h0, fb), hmax0 = Math.max(...h0.flat()), box0 = cubesBox(src.cubes);
+  const heightsOk = h => footConnected(h) && JSON.stringify(footBox(h)) === JSON.stringify(fb) && Math.max(...h.flat()) === hmax0 &&
+    Object.entries(monoProps(h, fb)).every(([k, v]) => v || !mono0[k]);
+  const out = [], seen = new Set([...avoid, pieceKey(src)]);
+  for (let tries = 0; out.length < count && tries < count * 80; tries++){
+    const p = { ...clone(src), id: uid(), created: Date.now(), updated: Date.now() };
+    const regen = src.cuts.length > 0 && ok && Math.random() < .5;
+    // si es conserven els talls, no es toquen les seves columnes ni les veïnes
+    const prot = new Set();
+    if (!regen) src.cuts.forEach(c => { for (let x = c.box[0][0] - 1; x <= c.box[1][0]; x++) for (let y = c.box[0][1] - 1; y <= c.box[1][1]; y++) prot.add(x + ',' + y); });
+    const ops = 1 + rnd(src.level >= 2 ? 3 : 2);
+    if (ok){
+      const h = clone(h0);
+      for (let a = 0, done = 0; a < 60 && done < ops; a++){
+        const x = fb[0] + rnd(fb[1] - fb[0] + 1), y = fb[2] + rnd(fb[3] - fb[2] + 1);
+        if (prot.has(x + ',' + y)) continue;
+        const old = h[x][y], v = old + (Math.random() < .5 ? 1 : -1);
+        if (v < 0 || v > src.H) continue;
+        h[x][y] = v;
+        if (heightsOk(h)) done++; else h[x][y] = old;
+      }
+      p.cubes = cubesOfHeights(h);
+      if (regen){ p.cuts = pickCuts(h, src.cuts.length, kinds && kinds.length ? kinds : L.kinds); if (p.cuts.length < src.cuts.length) continue; }
+    } else {
+      // peça amb voladissos: treure cubs de dalt o afegir-ne de recolzats
+      const set = new Map(src.cubes.map(c => [c.join(','), c])), has = (x, y, z) => set.has(x + ',' + y + ',' + z);
+      const [bx, by, bz] = JSON.parse(box0);
+      for (let a = 0, done = 0; a < 60 && done < ops; a++){
+        const x = bx[0] + rnd(bx[1] - bx[0] + 1), y = by[0] + rnd(by[1] - by[0] + 1), z = bz[0] + rnd(bz[1] - bz[0] + 1), k = x + ',' + y + ',' + z;
+        if (prot.has(x + ',' + y) || has(x, y, z + 1)) continue;
+        if (has(x, y, z)) set.delete(k);
+        else if ((z === 0 || has(x, y, z - 1)) && [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,-1]].some(([dx, dy, dz]) => has(x+dx, y+dy, z+dz))) set.set(k, [x, y, z]);
+        else continue;
+        const cs = [...set.values()];
+        if (cs.length && cubesConnected(cs) && cubesBox(cs) === box0) done++;
+        else if (has(x, y, z)) set.delete(k); else set.set(k, [x, y, z]);
+      }
+      p.cubes = [...set.values()];
+    }
+    if (!p.cubes.length || cubesBox(p.cubes) !== box0 || !cubesConnected(p.cubes)) continue;
+    const key = pieceKey(p);
+    if (seen.has(key) || !validPiece(p)) continue;
+    seen.add(key); out.push(p);
+  }
+  return out;
+}
+function nextRandName(){
+  const base = t('randName'), names = new Set(state.pieces.map(p => p.name));
+  let n = 1; while (names.has(base + ' ' + n)) n++;
+  return base + ' ' + n;
+}
+Object.assign(T, {
+  randPiece:['Peça aleatòria','Pieza aleatoria','Peza aleatoria'],
+  randBatch:['Generar lot de','Generar lote de','Xerar lote de'],
+  randName:['Aleatòria','Aleatoria','Aleatoria'],
+  randAnother:['Una altra aleatòria','Otra aleatoria','Outra aleatoria'],
+  randMade:['peces creades','piezas creadas','pezas creadas'],
+  randFail:["No s'ha pogut generar la peça. Torna-ho a provar.",'No se ha podido generar la pieza. Vuelve a intentarlo.','Non se puido xerar a peza. Volve intentalo.'],
+  confirmReplace:['Es substituirà la peça que hi ha a l\'editor. Continuar?','Se sustituirá la pieza que hay en el editor. ¿Continuar?','Substituirase a peza que hai no editor. Continuar?'],
+  variants:['Versions','Versiones','Versións'],
+  varTitle:['Crear versions de la peça','Crear versiones de la pieza','Crear versións da peza'],
+  varText:['Es creen peces de la mateixa mida amb alguns cubs o talls canviats. Es desen a la llista i les pots editar com qualsevol altra.','Se crean piezas del mismo tamaño con algunos cubos o cortes cambiados. Se guardan en la lista y puedes editarlas como cualquier otra.','Créanse pezas do mesmo tamaño con algúns cubos ou cortes cambiados. Gárdanse na lista e podes editalas coma calquera outra.'],
+  varCount:['Quantes versions','Cuántas versiones','Cantas versións'],
+  create:['Crear','Crear','Crear'],
+  varFew:["No s'han pogut fer més versions diferents d'aquesta peça. Creades:",'No se han podido hacer más versiones distintas de esta pieza. Creadas:','Non se puideron facer máis versións distintas desta peza. Creadas:'],
 });
 
 /* =====================================================================
@@ -1047,7 +1403,7 @@ function renderCutList(){
   if (!ED.piece.cuts.length){ ul.innerHTML = `<li class="muted">${esc(t('noCuts'))}</li>`; return; }
   ul.innerHTML = ED.piece.cuts.map((c, i) => `<li>${esc(t('cutN'))} ${i + 1}<button class="btn sm ghost danger" data-delcut="${i}">✕</button></li>`).join('');
 }
-function snapshot(){ ED.undo.push(JSON.stringify([ED.piece.cubes, ED.piece.cuts])); if (ED.undo.length > 100) ED.undo.shift(); ED.redo = []; ED.dirty = true; }
+function snapshot(){ ED.gen = false; ED.undo.push(JSON.stringify([ED.piece.cubes, ED.piece.cuts])); if (ED.undo.length > 100) ED.undo.shift(); ED.redo = []; ED.dirty = true; }
 function restore(s){ const [cubes, cuts] = JSON.parse(s); ED.piece.cubes = cubes; ED.piece.cuts = cuts; rebuildSolid(); }
 function hasCube(x, y, z){ return ED.piece.cubes.some(c => c[0] === x && c[1] === y && c[2] === z); }
 function inBounds(x, y, z){ return x >= 0 && y >= 0 && z >= 0 && x < ED.piece.N && y < ED.piece.N && z < ED.piece.H; }
@@ -1228,7 +1584,7 @@ function fillSizeSelects(){
 }
 function openEditor(piece){
   if (!ED.ready) initEditor3D();
-  ED.piece = clone(piece); ED.undo = []; ED.redo = []; ED.dirty = false; ED.cutPts = [];
+  ED.piece = clone(piece); ED.undo = []; ED.redo = []; ED.dirty = false; ED.cutPts = []; ED.gen = false;
   $('#ed-name').value = ED.piece.name; $('#ed-level').value = ED.piece.level;
   $('#ed-n').value = ED.piece.N; $('#ed-h').value = ED.piece.H;
   $('#pieces-lib').style.display = 'none'; $('#editor').classList.add('on');
@@ -1248,6 +1604,16 @@ function bindEditor(){
   $('#ed-undo').onclick = () => { if (!ED.undo.length) return; ED.redo.push(JSON.stringify([ED.piece.cubes, ED.piece.cuts])); restore(ED.undo.pop()); };
   $('#ed-redo').onclick = () => { if (!ED.redo.length) return; ED.undo.push(JSON.stringify([ED.piece.cubes, ED.piece.cuts])); restore(ED.redo.pop()); };
   $('#ed-rot').onclick = () => { snapshot(); rotatePiece(ED.piece); rebuildSolid(); };
+  $('#ed-random').onclick = () => {
+    if (ED.piece.cubes.length && !ED.gen && !confirm(t('confirmReplace'))) return;
+    const p = generatePiece(+$('#ed-level').value); if (!p) return toast(t('randFail'));
+    closeCutPanel();
+    Object.assign(ED.piece, { N: p.N, H: p.H, cubes: p.cubes, cuts: p.cuts });
+    if (!ED.piece.name.trim() || ED.gen) ED.piece.name = ED.piece.name.trim() || nextRandName();
+    $('#ed-name').value = ED.piece.name; $('#ed-n').value = p.N; $('#ed-h').value = p.H;
+    ED.undo = []; ED.redo = []; ED.dirty = true; ED.gen = true;
+    buildFloor(); resetCamera(); rebuildSolid();
+  };
   $('#ed-mirror').onclick = () => { snapshot(); mirrorPiece(ED.piece); rebuildSolid(); };
   $('#ed-reset').onclick = resetCamera;
   $('#ed-clear').onclick = () => { if (!confirm(t('confirmDel'))) return; snapshot(); ED.piece.cubes = []; ED.piece.cuts = []; rebuildSolid(); };
@@ -1292,7 +1658,7 @@ function renderDocs(){
   const docs = [...state.docs].sort((a, b) => b.updated - a.updated);
   if (!docs.length){ box.innerHTML = `<div class="empty card" style="grid-column:1/-1">${esc(t('noDocs'))}</div>`; return; }
   box.innerHTML = docs.map(d => `<div class="card dcard">
-    <div style="display:flex;justify-content:space-between;gap:8px"><span class="badge ${d.type === 'examen' ? 'exam' : ''}">${esc(t(d.type === 'examen' ? 'examen' : 'ficha'))}</span><span class="small muted">${esc(t('updated'))}: ${fmtDate(d.updated)}</span></div>
+    <div style="display:flex;justify-content:space-between;gap:8px"><span class="badge ${d.type === 'examen' ? 'exam' : d.type === 'repas' ? 'l1' : ''}">${esc(t(d.type === 'examen' ? 'examen' : d.type === 'repas' ? 'repas' : 'ficha'))}</span><span class="small muted">${esc(t('updated'))}: ${fmtDate(d.updated)}</span></div>
     <div class="title">${esc(d.title || t('untitledDoc'))}</div>
     <div class="small muted">${esc([d.subject, d.course, d.group].filter(Boolean).join(' · '))}</div>
     <div class="pcard actions" style="padding:0;flex-direction:row"><button class="btn sm primary" data-open="${d.id}">${esc(t('open'))}</button><button class="btn sm" data-dup="${d.id}">${esc(t('duplicate'))}</button><button class="btn sm ghost danger" data-del="${d.id}">${esc(t('del'))}</button></div>
@@ -1306,7 +1672,7 @@ function renderPieces(){
   box.innerHTML = list.map(p => `<div class="card pcard">
     <div class="thumb">${thumbOf(p)}</div>
     <div class="meta"><span class="name" title="${esc(p.name)}">${esc(p.name)}</span><span class="badge l${p.level}">${esc(t('lvl' + p.level))}</span></div>
-    <div class="actions"><button class="btn sm primary" data-edit="${p.id}">${esc(t('edit'))}</button><button class="btn sm" data-dup="${p.id}">${esc(t('duplicate'))}</button><button class="btn sm ghost danger" data-del="${p.id}">${esc(t('del'))}</button></div>
+    <div class="actions"><button class="btn sm primary" data-edit="${p.id}">${esc(t('edit'))}</button><button class="btn sm" data-dup="${p.id}">${esc(t('duplicate'))}</button><button class="btn sm" data-var="${p.id}">🎲 ${esc(t('variants'))}</button><button class="btn sm ghost danger" data-del="${p.id}">${esc(t('del'))}</button></div>
   </div>`).join('');
 }
 async function fileToDataURL(file){
@@ -1405,7 +1771,7 @@ function renderDocForm(){
   const d = curDoc, isExam = d.type === 'examen';
   const kinds = ['vistas', 'color', 'tercera', 'teoria', 'text'], kName = { vistas: 'kVistas', color: 'kColor', tercera: 'kTercera', teoria: 'kTeoria', text: 'kText' };
   $('#doc-form').innerHTML = `
-    <div class="field"><span>${esc(t('docType'))}</span><div class="seg"><button data-type="ficha" class="${!isExam ? 'on' : ''}">${esc(t('ficha'))}</button><button data-type="examen" class="${isExam ? 'on' : ''}">${esc(t('examen'))}</button></div></div>
+    <div class="field"><span>${esc(t('docType'))}</span><div class="seg"><button data-type="ficha" class="${d.type === 'ficha' ? 'on' : ''}">${esc(t('ficha'))}</button><button data-type="examen" class="${isExam ? 'on' : ''}">${esc(t('examen'))}</button><button data-type="repas" class="${d.type === 'repas' ? 'on' : ''}">${esc(t('repas'))}</button></div></div>
     <label class="field"><span>${esc(t('title'))}</span><input type="text" data-f="title" value="${esc(d.title)}"></label>
     <label class="field"><span>${esc(t('profile'))}</span><select data-f="profileId">${state.profiles.map(p => `<option value="${p.id}" ${p.id === d.profileId ? 'selected' : ''}>${esc(p.centre || '—')}</option>`).join('')}</select></label>
     <div class="row"><label class="field"><span>${esc(t('subject'))}</span><input type="text" data-f="subject" value="${esc(d.subject)}"></label>
@@ -1417,7 +1783,7 @@ function renderDocForm(){
     <label class="field"><span>${esc(t('date'))}</span><input type="date" data-f="date" value="${esc(d.date)}"><small class="muted">${esc(t('dateHint'))}</small></label>
     <label class="field"><span>${esc(t('instructions'))}</span><textarea data-f="instructions" rows="2">${esc(d.instructions)}</textarea></label>
     <div class="row"><label class="field"><span>${esc(t('gridSize'))}</span><select data-f="cell" data-num="1">${[6, 7, 8, 9, 10, 11, 12].map(c => `<option value="${c}" ${c === d.cell ? 'selected' : ''}>${c} mm</option>`).join('')}</select></label></div>
-    <hr class="sep"><h3>${esc(t('exercises'))}</h3>
+    ${d.type === 'repas' ? rpFormHTML(d) : `<hr class="sep"><h3>${esc(t('exercises'))}</h3>
     <div id="ex-list">${d.exercises.map((ex, i) => `
       <div class="excard" data-ex="${ex.id}">
         <div class="exhead"><strong>${i + 1}.</strong>
@@ -1433,12 +1799,20 @@ function renderDocForm(){
           <div class="field"><span>${esc(t(ex.kind === 'teoria' ? 'pieceOptional' : 'choosePieces'))}</span>${pickerHTML(ex)}</div>
           ${exOptsHTML(d, ex)}`}
       </div>`).join('')}</div>
-    <div class="toolbar"><select id="add-kind" style="width:auto">${kinds.map(k => `<option value="${k}">${esc(t(kName[k]))}</option>`).join('')}</select><button class="btn" id="btn-add-ex">＋ ${esc(t('addEx'))}</button></div>`;
+    <div class="toolbar"><select id="add-kind" style="width:auto">${kinds.map(k => `<option value="${k}">${esc(t(kName[k]))}</option>`).join('')}</select><button class="btn" id="btn-add-ex">＋ ${esc(t('addEx'))}</button></div>`}`;
 }
 function bindDocForm(){
   const form = $('#doc-form');
   form.addEventListener('input', e => {
     const el = e.target; if (!curDoc) return;
+    if (el.dataset.rh){ const rp = rpInit(curDoc); rp.hints = { ...(rp.hints || {}), [el.dataset.rh]: el.checked }; docChanged(); return; }
+    if (el.dataset.rek || el.dataset.ren || el.dataset.reg){ rpExEdit(el); return; }
+    if (el.dataset.ro){ rpInit(curDoc)[el.dataset.ro] = el.checked; rpRegenerate(); return; }
+    if (el.dataset.rf || el.dataset.rk){
+      const rp = rpInit(curDoc);
+      if (el.dataset.rf) rp[el.dataset.rf] = +el.value; else rp.kinds[el.dataset.rk] = el.checked;
+      rpRegenerate(); return;
+    }
     if (el.dataset.f){
       curDoc[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.dataset.num ? +el.value : el.value; docChanged();
       if (el.dataset.f === 'logoSize') $('#logo-size-val').textContent = el.value;
@@ -1453,7 +1827,24 @@ function bindDocForm(){
   form.addEventListener('click', e => {
     if (!curDoc) return;
     const tb = e.target.closest('[data-type]');
-    if (tb){ curDoc.type = tb.dataset.type; renderDocForm(); docChanged(); return; }
+    if (tb){ curDoc.type = tb.dataset.type; if (curDoc.type === 'repas') rpInit(curDoc); renderDocForm(); docChanged(); return; }
+    const rpb = e.target.closest('[data-rpick] [data-pid]');
+    if (rpb){ const rp = rpInit(curDoc), w = rpb.closest('[data-rpick]').dataset.rpick; rp[w] = rp[w] === rpb.dataset.pid ? null : rpb.dataset.pid; renderDocForm(); rpRegenerate(); return; }
+    if (e.target.closest('#btn-rp-regen')){ rpRegenerate(); return; }
+    const rxb = e.target.closest('[data-radd], [data-rdel]');
+    if (rxb){ rpExEdit(rxb); return; }
+    const rg = e.target.closest('[data-rg]');
+    if (rg){
+      // per a tot el dossier: exemples, exercicis i el final (després es pot canviar exercici per exercici)
+      const rp = rpInit(curDoc), v = rg.dataset.rg === '1'; rp.guides = v;
+      if (rp.plan){ rp.plan.topics.forEach(tp => tp.exercises.forEach(x => { x.guides = v; })); rp.plan.final.guides = v; }
+      if (rp.layout) Object.values(rp.layout).forEach(lay => lay.forEach(x => { x.guides = v; }));
+      renderDocForm(); docChanged(); return;
+    }
+    const rz = e.target.closest('[data-rz]');
+    if (rz){ rpInit(curDoc).fromZero = rz.dataset.rz === '1'; renderDocForm(); rpRegenerate(); return; }
+    const roc = e.target.closest('[data-roc]');
+    if (roc){ rpInit(curDoc).ocultes = roc.dataset.roc === '1'; renderDocForm(); rpRegenerate(); return; }
     if (e.target.closest('#btn-add-ex')){ curDoc.exercises.push(newExercise($('#add-kind').value)); renderDocForm(); docChanged(); return; }
     const card = e.target.closest('[data-ex]'); if (!card) return;
     const idx = curDoc.exercises.findIndex(x => x.id === card.dataset.ex), ex = curDoc.exercises[idx];
@@ -1477,7 +1868,7 @@ function legendHTML(l, compact, blank){
 function fieldHTML(label, value, grow){ return `<div class="f" style="${grow ? 'flex:1' : 'max-width:45mm'}"><b>${esc(label)}:</b><span class="ln">${esc(value || '')}</span></div>`; }
 function headerHTML(doc, l, sol, model){
   const pr = profileById(doc.profileId) || activeProfile() || newProfile(), admin = docAdmin(pr), showAdmin = doc.showAdmin !== false;
-  const title = doc.title || t(doc.type === 'examen' ? 'examen' : 'ficha', l);
+  const title = doc.title || t(doc.type === 'examen' ? 'examen' : doc.type === 'repas' ? 'repas' : 'ficha', l);
   const date = longDate(doc.date, l);
   if (doc.type === 'examen'){
     return `<div class="doc-hdr">
@@ -1508,10 +1899,12 @@ function stmtHTML(doc, ex, i, l){
   const pts = doc.type === 'examen' && ex.points ? `<span class="pts">(${String(ex.points).replace('.', ',')} ${t(ex.points == 1 ? 'dPt' : 'dPts', l)})</span>` : '';
   return `<div class="ex-st"><span class="num">${i + 1}.</span><span class="txt">${esc(txt).replace(/\n/g, '<br>')}</span>${pts}</div>`;
 }
-function pieceFor(id, model){ const p = pieceById(id); if (!p) return null; return model === 'B' ? rotatePiece(clone(p)) : p; }
+function pieceFor(id, model){ const p = id && typeof id === 'object' ? id : pieceById(id); if (!p) return null; return model === 'B' ? rotatePiece(clone(p)) : p; }
 function exItems(doc, ex, l, sol, model){
   const items = [], letter = i => String.fromCharCode(97 + i) + ')';
-  const figOpts = { arrows: exOpt(doc, ex, 'arrows'), guides: exOpt(doc, ex, 'guides') };
+  // dossier de repàs: cada peça porta on és dins del pla, per poder-la canviar amb el clic dret
+  const ref = i => ex.rpRef ? ` data-rp="${ex.rpRef}|${i}"` : '';
+  const figOpts = { arrows: exOpt(doc, ex, 'arrows'), guides: exOpt(doc, ex, 'guides'), compact: !!ex.compact };
   const geos = ex.pieces.map(id => getGeo(pieceFor(id, model))).filter(Boolean);
   if (ex.kind === 'vistas' || ex.kind === 'tercera'){
     geos.forEach((g, i) => {
@@ -1523,8 +1916,9 @@ function exItems(doc, ex, l, sol, model){
       const show = ex.kind === 'vistas' ? { alzado: sol, planta: sol, perfil: sol } : { alzado: sol || ex.missing !== 'alzado', planta: sol || ex.missing !== 'planta', perfil: sol || ex.missing !== 'perfil' };
       const grid = gridSVG(g, { cell, show, gapMM, names: { alzado: exOpt(doc, ex, 'nameA'), planta: exOpt(doc, ex, 'nameP'), perfil: exOpt(doc, ex, 'nameF') }, lang: l, hidden: sol && exOpt(doc, ex, 'hidden'), missing: ex.kind === 'tercera' && !sol ? ex.missing : null });
       // l'aresta d'un cub dibuixada mesura el mateix que una casella (en isomètrica una aresta fa 0,816 unitats)
-      const iso = showIso ? isoSVG(g, { fill: 'white', ...figOpts, lang: l, maxW: CONTENT_W - grid.wmm - 14, maxH: 110, maxScale: cell / 0.8165 }) : null;
-      items.push(`<div class="prow"><span class="lbl">${letter(i)}</span>${iso ? `<div class="iso">${iso.svg}</div>` : ''}<div class="grid">${grid.svg}</div></div>`);
+      // al dossier la perspectiva no fa la fila més alta que les quadrícules
+      const iso = showIso ? isoSVG(g, { fill: 'white', ...figOpts, lang: l, maxW: CONTENT_W - grid.wmm - 14, maxH: ex.compact ? Math.max(grid.hmm, 40) : 110, maxScale: cell / 0.8165 }) : null;
+      items.push(`<div class="prow"${ref(i)}><span class="lbl">${letter(i)}</span>${iso ? `<div class="iso">${iso.svg}</div>` : ''}<div class="grid">${grid.svg}</div></div>`);
     });
   } else if (ex.kind === 'color'){
     // si l'alumnat tria els colors no hi ha peça model: en donaria uns de fets
@@ -1533,12 +1927,12 @@ function exItems(doc, ex, l, sol, model){
     if (mp) items.push(`<div class="modelrow"><div>${isoSVG(mp, { fill: 'color', ...figOpts, lang: l, maxW: 80, maxH: 58, maxScale: 9 }).svg}</div>${legendHTML(l)}</div>`);
     else items.push(`<div class="modelrow">${legendHTML(l, false, free && !sol)}</div>`);
     for (let i = 0; i < geos.length; i += 2){
-      items.push(`<div class="pairs">${[0, 1].map(k => geos[i + k] ? `<div class="cell"><span class="lbl" style="font-weight:700">${letter(i + k)}</span>${isoSVG(geos[i + k], { fill: sol ? 'color' : 'white', ...figOpts, lang: l, maxW: 82, maxH: 70, maxScale: 10 }).svg}</div>` : '<div></div>').join('')}</div>`);
+      items.push(`<div class="pairs">${[0, 1].map(k => geos[i + k] ? `<div class="cell"${ref(i + k)}><span class="lbl" style="font-weight:700">${letter(i + k)}</span>${isoSVG(geos[i + k], { fill: sol ? 'color' : 'white', ...figOpts, lang: l, maxW: 82, maxH: 70, maxScale: 10 }).svg}</div>` : '<div></div>').join('')}</div>`);
     }
   } else if (ex.kind === 'teoria'){
     const g = geos[0] || getGeo(model === 'B' ? rotatePiece(clone(DEFAULT_PIECE)) : DEFAULT_PIECE);
     const rows = [['vA', 'ansAfrom', 'ansAwhere'], ['vP', 'ansPfrom', 'ansPwhere'], ['vF', 'ansFfrom', 'ansFwhere']];
-    items.push(`<div class="teo"><div>${isoSVG(g, { fill: 'white', arrows: true, letters: true, guides: figOpts.guides, lang: l, maxW: 66, maxH: 70, maxScale: 9 }).svg}</div><table>
+    items.push(`<div class="teo"${ref(0)}><div>${isoSVG(g, { fill: 'white', arrows: true, letters: true, guides: figOpts.guides, lang: l, maxW: 66, maxH: 70, maxScale: 9 }).svg}</div><table>
       <tr><th>${esc(t('thView', l))}</th><th>${esc(t('thFrom', l))}</th><th>${esc(t('thWhere', l))}</th></tr>
       ${rows.map(([v, a, b]) => `<tr><td><b>${esc(t(v, l))}</b></td><td>${sol ? esc(t(a, l)) : ''}</td><td>${sol ? esc(t(b, l)) : ''}</td></tr>`).join('')}</table></div>`);
   } else if (ex.kind === 'text'){
@@ -1547,6 +1941,7 @@ function exItems(doc, ex, l, sol, model){
   return items;
 }
 function docBlocks(doc, l, sol, model){
+  if (doc.type === 'repas') return repasBlocks(doc, l, sol);
   const blocks = [headerHTML(doc, l, sol, model)];
   if (doc.instructions && !sol) blocks.push(`<div class="instr">${esc(doc.instructions).replace(/\n/g, '<br>')}</div>`);
   doc.exercises.forEach((ex, i) => {
@@ -1562,7 +1957,7 @@ function paginate(doc, l, sol, model){
   const pages = [];
   const mkPage = () => {
     const pg = document.createElement('div'); pg.className = 'page';
-    pg.innerHTML = `<div class="page-body"></div><div class="page-foot"><span></span><span></span></div>`;
+    pg.innerHTML = `<div class="page-body"></div>${doc.type === 'repas' ? '' : '<div class="page-foot"><span></span><span></span></div>'}`;
     measure.appendChild(pg); pages.push(pg); return pg.firstChild;
   };
   let body = mkPage();
@@ -1571,6 +1966,9 @@ function paginate(doc, l, sol, model){
     body.appendChild(el);
     if (body.scrollHeight > body.clientHeight + 1 && body.children.length > 1){
       body.removeChild(el);
+      // un exemple resolt partit: es tanca la caixa a baix i es torna a obrir a la pàgina nova
+      const prev = body.lastElementChild;
+      if (prev && prev.matches('.rp-solved.s1, .rp-solved.s2') && el.matches('.rp-solved.s2, .rp-solved.s3')){ prev.classList.add('rp-end'); el.classList.add('rp-start'); }
       body = mkPage();
       body.insertAdjacentHTML('beforeend', `<div class="mini-head"><span>${esc([pr.centre, doc.title].filter(Boolean).join(' · '))}</span><span>${model ? esc(t('dModel', l) + ' ' + model) : ''}${sol ? ' · ' + esc(t('dSolution', l)) : ''}</span></div>`);
       body.appendChild(el);
@@ -1578,6 +1976,7 @@ function paginate(doc, l, sol, model){
   }
   pages.forEach((pg, i) => {
     const sp = pg.querySelectorAll('.page-foot span');
+    if (!sp.length) return;
     sp[0].textContent = [pr.centre, model ? t('dModel', l) + ' ' + model : ''].filter(Boolean).join(' · ');
     sp[1].textContent = `${t('dPage', l)} ${i + 1} ${t('dOf', l)} ${pages.length}`;
   });
@@ -1589,10 +1988,537 @@ function renderPreview(){
   const box = $('#doc-preview');
   const l = uiLang, sol = $('#prev-mode').value === 'sol';
   const pages = paginate(curDoc, l, sol, null);
+  // es conserva la posició: en refer la vista prèvia (p. ex. després de canviar una peça) no s'ha de tornar a dalt
+  const scrollers = [document.scrollingElement, $('#doc-preview-wrap'), box].filter(Boolean).map(el => [el, el.scrollTop]);
+  box.style.minHeight = box.offsetHeight + 'px';
   box.innerHTML = '';
   const avail = $('#doc-preview-wrap').clientWidth - 40;
   box.style.setProperty('--pz', Math.min(1, avail / 794).toFixed(3));
   pages.forEach(p => box.appendChild(p));
+  box.style.minHeight = '';
+  scrollers.forEach(([el, top]) => { el.scrollTop = top; });
+}
+/* =====================================================================
+   DOSSIER DE REPÀS
+   De la peça inicial a la final, per temes: explicació, exemple resolt i exercicis.
+   Només hi entren els temes que calen per arribar a la peça final. Les peces dels
+   exercicis es generen amb dificultat creixent i es desen dins del document.
+   ===================================================================== */
+// Les cares inclinades s'expliquen per separat segons les vistes on es veuen:
+// alçat + planta (rampa cap endavant), perfil + planta (rampa cap a l'esquerra), alçat + perfil (xamfrà vertical) i les tres (cantonada)
+const RP_TOPICS = ['intro', 'cubs', 'ocultes', 'alcades', 'rampaAP', 'rampaFP', 'xamfra', 'cantonada'];
+const rpCore = p => ({ N: p.N, H: p.H, level: p.level, cubes: clone(p.cubes), cuts: clone(p.cuts) });
+function cutKind(c){
+  const n = planeOf(c.pts).n, z = k => Math.abs(n[k]) < 1e-9;
+  return z(2) ? 'vert' : (z(0) || z(1)) ? 'ramp' : 'corner';
+}
+// tema del dossier al qual pertany un tall (les rampes, segons la direcció cap on baixen)
+function cutTopic(c){
+  const n = planeOf(c.pts).n, z = k => Math.abs(n[k]) < 1e-9;
+  return z(2) ? 'xamfra' : z(0) ? 'rampaAP' : z(1) ? 'rampaFP' : 'cantonada';
+}
+const onSeg = (P, s) => {
+  const dx = s.B[0] - s.A[0], dy = s.B[1] - s.A[1], L = Math.hypot(dx, dy);
+  if (L < 1e-9 || Math.abs((P[0] - s.A[0]) * dy - (P[1] - s.A[1]) * dx) / L > 1e-4) return false;
+  const u = ((P[0] - s.A[0]) * dx + (P[1] - s.A[1]) * dy) / (L * L);
+  return u > -1e-6 && u < 1 + 1e-6;
+};
+// Hi ha alguna aresta oculta que no quedi tapada per una de visible?
+function realHidden(geo){
+  return ['alzado', 'planta', 'perfil'].some(v => {
+    const segs = visibleSegments(geo, v), vis = segs.filter(s => s.vis);
+    return segs.some(s => !s.vis && Math.hypot(s.B[0] - s.A[0], s.B[1] - s.A[1]) > 1e-3 && !vis.some(o => onSeg([(s.A[0] + s.B[0]) / 2, (s.A[1] + s.B[1]) / 2], o)));
+  });
+}
+function rpFeats(p){
+  const { h } = heightMap(p.cubes, p.N), tps = new Set(p.cuts.map(cutTopic)), g = getGeo(p);
+  return { n: p.cubes.length, N: p.N, maxH: Math.max(...h.flat()), levels: new Set(h.flat().filter(Boolean)).size,
+    rampAP: tps.has('rampaAP'), rampFP: tps.has('rampaFP'), ramp: tps.has('rampaAP') || tps.has('rampaFP'),
+    vert: tps.has('xamfra'), corner: tps.has('cantonada'), hidden: !!g && realHidden(g) };
+}
+// Peces petites per a les explicacions dels talls
+function rpMini(k){
+  if (k === 'rampaAP') return { N: 2, H: 1, cubes: [[0,0,0],[1,0,0]], cuts: [mkCut([[0,1,1],[2,1,1],[0,0,0]], [[0,0,0],[2,1,1]], [0,0,1])] };
+  if (k === 'rampaFP') return { N: 2, H: 1, cubes: [[0,0,0],[0,1,0]], cuts: [mkCut([[1,0,1],[1,2,1],[0,0,0]], [[0,0,0],[1,2,1]], [0,0,1])] };
+  if (k === 'xamfra') return { N: 1, H: 2, cubes: [[0,0,0],[0,0,1]], cuts: [mkCut([[1,0,0],[0,1,0],[1,0,2]], [[0,0,0],[1,1,2]], [0,0,0])] };
+  if (k === 'ocultes') return { N: 2, H: 2, cubes: [[0,0,0],[0,0,1],[1,0,0]], cuts: [] };
+  if (k === 'cantonada') return { N: 1, H: 1, cubes: [[0,0,0]], cuts: [mkCut([[1,0,1],[0,1,1],[0,0,0]], [[0,0,0],[1,1,1]], [0,0,1])] };
+  return null;
+}
+const RP_CUTS = { rampaAP: 'rampF', rampaFP: 'rampL', xamfra: 'vert', cantonada: 'corner' };
+const RP_CUTS_B = { rampaAP: 'rampBF', rampaFP: 'rampBR', xamfra: 'vertB', cantonada: 'cornerB' };
+function rpSpec(k, frac, fs, fe, learned){
+  const lerp = (a, b) => a + (b - a) * frac;
+  const N = Math.max(2, Math.min(6, Math.round(lerp(fs.N, fe.N))));
+  const c = lerp(fs.n, fe.n), lo = Math.max(3, Math.round(c * 0.7)), hi = Math.max(Math.round(c * 1.3), lo + 4);
+  const Hm = k === 'cubs' ? Math.max(1, Math.min(2, fs.maxH)) : Math.max(2, Math.min(6, Math.round(lerp(fs.maxH, fe.maxH))));
+  const must = RP_CUTS[k] || null;
+  return { N: [N], H: [Hm], cubes: [lo, Math.min(hi, N * N * Hm)], steps: [0, 99], minLevels: k === 'cubs' ? 1 : 2,
+    cuts: must ? [1, 1, 2] : [0], kinds: learned.length ? learned : ['ramp'], must, level: frac < .34 ? 1 : frac < .67 ? 2 : 3 };
+}
+function buildRepas(rp){
+  const s = pieceById(rp.start), e = pieceById(rp.end);
+  if (!s || !e || !getGeo(s) || !getGeo(e)) return null;
+  const fs = rpFeats(s), fe = rpFeats(e), hiddenOn = rp.ocultes !== false;
+  const keys = RP_TOPICS.filter(k => k === 'intro' || k === 'cubs' || (k === 'alcades' && (fe.levels >= 2 || fe.maxH >= 2)) ||
+    (k === 'rampaAP' && fe.rampAP) || (k === 'rampaFP' && fe.rampFP) || (k === 'xamfra' && fe.vert) || (k === 'cantonada' && fe.corner) || (k === 'ocultes' && hiddenOn))
+    // el dossier comença al nivell de la peça inicial: no s'expliquen els conceptes que ja té
+    .filter(k => rp.fromZero || !rpKnown(k, fs, hiddenOn));
+  const later = keys.filter(k => k !== 'intro' && k !== 'ocultes');
+  const seen = new Set([pieceKey(s), pieceKey(e)]);
+  const uniq = p => { if (!p) return null; const key = pieceKey(p); if (seen.has(key)) return null; seen.add(key); return rpCore(p); };
+  // la peça final amb només els talls dels temes que ja s'han vist
+  // (només si la cara de cada tall es veu bé a la perspectiva; si no, no serveix d'exemple)
+  const niceCut = c => dot(norm(planeOf(c.pts).n).map(v => v * c.side), VIEWS.iso.d) > 0.1;
+  const endWith = allowed => { const p = { ...rpCore(e), cuts: e.cuts.filter(c => allowed.includes(cutTopic(c))) }; return p.cuts.every(niceCut) && validPiece(p) ? p : null; };
+  const K = rp.kinds || {}, per = rp.per || 2, main = K.vistas ? 'vistas' : K.tercera ? 'tercera' : null;
+  if (!keys.length) keys.push('cubs');
+  const learned = [], ocIdx = keys.indexOf('ocultes');
+  // si la peça inicial ja té línies ocultes, l'alumnat ja les coneix (però no cal cap recordatori)
+  const hidKnown = hiddenOn && ocIdx < 0 && fs.hidden;
+  const mkEx = (kind, pieces, extra = {}) => ({ ...newExercise(kind), pieces, hidden: hiddenOn, guides: rp.guides === true, showIso: true, missing: ['alzado', 'planta', 'perfil'][rnd(3)], ...extra });
+  const hidOf = p => { const g = p && getGeo(p); return g ? realHidden(g) : null; };
+  const topics = keys.map((k, ti) => {
+    const afterOc = hiddenOn && (ocIdx >= 0 ? ti > ocIdx : hidKnown);
+    if (RP_CUTS[k]) learned.push(RP_CUTS[k]);
+    const i = Math.max(0, later.indexOf(k)), frac = later.length > 1 ? i / (later.length - 1) : 0;
+    const spec = k === 'ocultes'
+      // tema bàsic: peces petites de dues alçades, la part alta a l'esquerra, sense talls
+      ? { N: [2, 3], H: [2], cubes: [3, 9], steps: [0, 99], minLevels: 2, cuts: [0], kinds: ['ramp'], mirror: true, level: 1 }
+      : rpSpec(k === 'intro' ? 'cubs' : k, k === 'intro' ? 0 : frac, fs, fe, learned.slice());
+    // abans del tema de línies ocultes (o si el dossier no les explica) cap peça en té; en aquest tema, totes en tenen;
+    // després, se'n poden trobar als exercicis, però mai a l'exemple resolt principal
+    const okHidden = (p, strict) => { const h = hidOf(p); if (h === null) return false; return k === 'ocultes' ? h : (afterOc && !strict) ? true : !h; };
+    const gen = (sp = spec, ok = okHidden) => { for (let a = 0; a < 15; a++){ const c = generateFrom(sp); if (!ok(c)) continue; const p = uniq(c); if (p) return p; } return null; };
+    const take = n => Array.from({ length: n }, () => gen()).filter(Boolean);
+    let example = null;
+    if (k === 'intro') example = rpCore(s);
+    else if (k === 'alcades' && e.cuts.length) example = uniq(endWith([]));
+    else if (k === 'rampaAP') example = uniq(endWith(['rampaAP']));
+    else if (k === 'rampaFP') example = uniq(endWith(['rampaAP', 'rampaFP']));
+    else if (k === 'xamfra') example = uniq(endWith(['rampaAP', 'rampaFP', 'xamfra']));
+    if (example && k !== 'intro' && !okHidden(example, true)) example = null;
+    if (!example) example = gen(spec, p => okHidden(p, true));
+    // recordatori de línies ocultes en un exemple resolt a part, amb el concepte nou del tema
+    let remind = null;
+    if (afterOc && ocIdx >= 0 && (k === 'alcades' || RP_CUTS_B[k])){
+      const sp = k === 'alcades' ? { ...spec, mirror: true } : { ...spec, must: RP_CUTS_B[k], kinds: learned.slice() };
+      // al tema de talls, les línies ocultes han de venir del tall amagat (el primer tall), no d'un esglaó
+      remind = gen(sp, p => { if (!hidOf(p)) return false; return k === 'alcades' || !hidOf({ ...p, cuts: p.cuts.slice(1) }); });
+    }
+    const ex = [];
+    if (k === 'intro'){
+      if (K.teoria) ex.push(mkEx('teoria', [example]));
+      if (K.color){ const ps = take(per); if (ps.length) ex.push(mkEx('color', ps, { model: example, freeColors: false })); }
+    } else {
+      if (RP_CUTS[k] && K.color){ const ps = take(per); if (ps.length) ex.push(mkEx('color', ps, { model: example, freeColors: false })); }
+      if (main){ const ps = take(per); if (ps.length) ex.push(mkEx(main, ps)); }
+      if (K.tercera && main === 'vistas' && k !== 'cubs'){ const ps = take(1); if (ps.length) ex.push(mkEx('tercera', ps)); }
+    }
+    // si el professorat ha triat els exercicis d'aquest tema, es respecten (només canvien les peces)
+    const lay = rp.layout && rp.layout[k];
+    if (lay){
+      ex.length = 0;
+      lay.forEach(({ kind, n, guides }) => {
+        const ps = kind === 'teoria' ? [example] : take(n);
+        if (ps.length) ex.push(mkEx(kind, ps, { ...(kind === 'color' ? { model: example, freeColors: false } : {}), ...(guides !== undefined ? { guides } : {}) }));
+      });
+    }
+    // per canviar peces des de la vista prèvia: com han de ser les peces de cada lloc
+    const mEx = !hiddenOn ? 'no' : k === 'ocultes' ? 'yes' : afterOc ? 'any' : 'no';
+    return { key: k, example, remind, exercises: ex, spec, kinds: learned.slice(), mExample: k === 'ocultes' ? 'yes' : 'no', mEx };
+  });
+  // si no es comença des de zero, el dossier s'obre igualment amb la peça inicial resolta (punt de partida)
+  if (keys[0] !== 'intro') topics.unshift({ key: 'start', example: rpCore(s), remind: null, exercises: [], spec: null, kinds: [], mExample: 'any', mEx: 'any' });
+  const final = mkEx(main || 'vistas', [rpCore(e)]);
+  if (final.kind === 'vistas') final.statementKey = 'rpFinalSt';
+  const plan = { topics, final };
+  // exercicis triats per al punt de partida (no té peces pròpies: són variants de la peça inicial)
+  const t0 = topics[0];
+  if (t0.key === 'start' && rp.layout && rp.layout.start) t0.exercises = rp.layout.start.map(({ kind, n, guides }) => {
+    const ps = kind === 'teoria' ? [t0.example] : rpNewPieces(plan, t0, n);
+    return mkEx(kind, ps, { ...(kind === 'color' ? { model: t0.example, freeColors: false } : {}), ...(guides !== undefined ? { guides } : {}) });
+  }).filter(e => e.pieces.length);
+  return plan;
+}
+/* ---------- formulari ---------- */
+const RP_KINDS = [['vistas', 'kVistas'], ['tercera', 'kTercera'], ['color', 'kColor'], ['teoria', 'kTeoria']];
+function rpInit(d){ if (!d.rp) d.rp = { start: null, end: null, per: 2, kinds: { vistas: true, tercera: true, color: true, teoria: true }, plan: null }; return d.rp; }
+function rpPickerHTML(rp, which){
+  if (!state.pieces.length) return `<p class="small muted">${esc(t('noPiecesYet'))}</p>`;
+  return `<div class="pick" data-rpick="${which}">` + state.pieces.map(p => `<button type="button" class="${rp[which] === p.id ? 'sel' : ''}" data-pid="${p.id}" title="${esc(p.name)}">${thumbOf(p)}</button>`).join('') + '</div>';
+}
+// Conceptes que la peça inicial ja té (aquests temes no s'expliquen si no es demana començar des de zero)
+function rpKnown(k, fs, hiddenOn){
+  const basic = fs.levels <= 2 && !fs.ramp && !fs.vert && !fs.corner && !(hiddenOn && fs.hidden);
+  return { intro: !basic, cubs: !basic, alcades: fs.levels >= 3 || (!basic && fs.levels >= 2), ocultes: fs.hidden,
+    rampaAP: fs.rampAP, rampaFP: fs.rampFP, xamfra: fs.vert, cantonada: fs.corner }[k];
+}
+// número de tema: «0» només si el dossier comença amb «Què són les vistes?»
+const rpNum = (plan, i) => plan.topics[0] && ['intro', 'start'].includes(plan.topics[0].key) ? i : i + 1;
+function rpSummary(rp){
+  if (!rp.plan) return esc(t('rpNoPlan'));
+  const skipped = rp.plan.topics[0] && rp.plan.topics[0].key === 'start';
+  return `<b>${esc(t('rpTopics'))}</b> ` + rp.plan.topics.map((tp, i) => `${rpNum(rp.plan, i)}. ${esc(t('rpT_' + tp.key))}`).join(' · ') +
+    (skipped ? `<br>${esc(t('rpSkipped'))}` : '') + `<br>${esc(t('rpSolHint'))}`;
+}
+function rpFormHTML(d){
+  const rp = rpInit(d);
+  return `<hr class="sep"><h3>${esc(t('rpPieces'))}</h3>
+    <div class="field"><span>${esc(t('rpStart'))}</span>${rpPickerHTML(rp, 'start')}</div>
+    <div class="field"><span>${esc(t('rpEnd'))}</span>${rpPickerHTML(rp, 'end')}</div>
+    <label class="field"><span>${esc(t('rpPer'))}</span><select data-rf="per" style="width:auto">${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === rp.per ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <div class="field"><span>${esc(t('rpKinds'))}</span>${RP_KINDS.map(([k, lab]) => `<label class="check"><input type="checkbox" data-rk="${k}" ${rp.kinds[k] ? 'checked' : ''}><span>${esc(t(lab))}</span></label>`).join('')}</div>
+    <div class="field"><span>${esc(t('rpOcultesOpt'))}</span><div class="seg"><button type="button" data-roc="1" class="${rp.ocultes !== false ? 'on' : ''}">${esc(t('yes'))}</button><button type="button" data-roc="0" class="${rp.ocultes === false ? 'on' : ''}">${esc(t('no'))}</button></div><small class="muted">${esc(t('rpOcultesHelp'))}</small></div>
+    <div class="field"><span>${esc(t('rpGuides'))}</span><div class="seg"><button type="button" data-rg="1" class="${rp.guides ? 'on' : ''}">${esc(t('yes'))}</button><button type="button" data-rg="0" class="${!rp.guides ? 'on' : ''}">${esc(t('no'))}</button></div><small class="muted">${esc(t('rpGuidesHelp'))}</small></div>
+    <div class="field"><span>${esc(t('rpFromZero'))}</span><div class="seg"><button type="button" data-rz="0" class="${!rp.fromZero ? 'on' : ''}">${esc(t('rpFromStart'))}</button><button type="button" data-rz="1" class="${rp.fromZero ? 'on' : ''}">${esc(t('rpFromZeroBtn'))}</button></div><small class="muted">${esc(t('rpFromZeroHelp'))}</small></div>
+    <div class="toolbar"><button class="btn" id="btn-rp-regen" ${rp.start && rp.end ? '' : 'disabled'}>🎲 ${esc(t('rpRegen'))}</button></div>
+    <p class="small muted" id="rp-summary">${rpSummary(rp)}</p>
+    ${rp.plan ? `<p class="small" style="margin-top:-4px">🖱️ ${esc(t('rpSwapHint'))}</p>` + rpExEditorHTML(rp.plan) : ''}
+    ${rp.plan ? `<div class="field"><span>${esc(t('rpHints'))}</span><small class="muted">${esc(t('rpHintsHelp'))}</small>${[...rp.plan.topics.map((tp, i) => [tp.key, `${rpNum(rp.plan, i)}. ${t('rpT_' + tp.key)}`]), ['final', '★ ' + t('rpFinal')]].map(([k, lab]) =>
+      `<label class="check"><input type="checkbox" data-rh="${k}" ${(rp.hints || {})[k] === false ? '' : 'checked'}><span>${esc(lab)}</span></label>`).join('')}</div>` : ''}`;
+}
+function rpRegenerate(){
+  const d = curDoc, rp = rpInit(d);
+  if (!rp.start || !rp.end){ rp.plan = null; renderDocForm(); docChanged(); return; }
+  $('#rp-summary').textContent = t('rpBusy');
+  setTimeout(() => { rp.plan = buildRepas(rp); if (curDoc === d){ renderDocForm(); docChanged(); } }, 30);
+}
+
+/* ---------- pàgines ---------- */
+const rpParas = (k, l) => t(k, l).split('\n');
+function euroLayoutSVG(l){
+  const box = (x, y, w, h, lab, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" fill-opacity=".35" stroke="#111" stroke-width=".4"/><text x="${x + w / 2}" y="${y + h / 2 + 1.2}" text-anchor="middle">${esc(lab)}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="58mm" height="42mm" viewBox="-1 -1 58 42" font-family="Helvetica,Arial,sans-serif" font-size="3.2">
+    <g stroke="#888" stroke-width=".25" stroke-dasharray="1 .8"><line x1="26" y1="2" x2="31" y2="2"/><line x1="26" y1="16" x2="31" y2="16"/><line x1="2" y1="18" x2="2" y2="22"/><line x1="24" y1="18" x2="24" y2="22"/></g>
+    ${box(0, 0, 26, 18, t('aA', l), FACE_COLORS.A)}${box(31, 0, 18, 18, t('aF', l), FACE_COLORS.F)}${box(0, 22, 26, 18, t('aP', l), FACE_COLORS.P)}</svg>`;
+}
+function rpExplHTML(tp, l){
+  let fig = '';
+  if (tp.key === 'intro') fig = `<div class="rp-cap">${euroLayoutSVG(l)}<div>${esc(t('rpEuro', l))}</div></div>`;
+  else if (rpMini(tp.key)){
+    const g = getGeo(rpMini(tp.key)), oc = tp.key === 'ocultes';
+    if (g) fig = isoSVG(g, { fill: 'color', lang: l, maxW: 30, maxH: 30, maxScale: 14 }).svg +
+      gridSVG(g, { cell: oc ? 10 : 7, show: { alzado: true, planta: true, perfil: true }, gapMM: 5, names: { alzado: true, planta: true, perfil: true }, lang: l, hidden: oc }).svg +
+      (oc ? '' : gridSVG(g, { cell: 7, show: { alzado: true, planta: true, perfil: true }, gapMM: 5, names: { alzado: true, planta: true, perfil: true }, lang: l, hidden: false, fill: true }).svg);
+  }
+  return `<div class="rp-expl"><div class="tx">${rpParas('rpX_' + tp.key, l).map(p => `<p>${esc(p)}</p>`).join('')}</div>${fig ? `<div class="fig">${fig}</div>` : ''}</div>`;
+}
+// Exemple resolt a part: recordatori de línies ocultes amb el concepte nou del tema
+function rpRemindHTML(doc, tp, l, ti){
+  const g = getGeo(tp.remind); if (!g) return '';
+  const { nx, ny, nz } = dims(g), gapMM = Math.min(doc.cell, 8);
+  const cell = Math.min(doc.cell * 0.85, (112 - gapMM) / (nx + ny), (85 - gapMM) / (nz + ny));
+  const grid = gridSVG(g, { cell, gapMM, show: { alzado: true, planta: true, perfil: true }, names: { alzado: true, planta: true, perfil: true }, lang: l, hidden: true });
+  const iso = isoSVG(g, { fill: 'color', arrows: true, compact: true, guides: doc.rp.guides === true, lang: l, maxW: CONTENT_W - grid.wmm - 14, maxH: Math.min(70, Math.max(grid.hmm, 40)), maxScale: cell / 0.8165 });
+  return `<div class="exblock rp-solved rp-remind" data-rp="remind|${ti}"><div class="rp-tag">${esc(t('rpRemind', l))}</div>
+    <p class="rp-rtx">${esc(t('rpRH_' + tp.key, l))}</p>
+    <div class="prow"><div class="iso">${iso.svg}</div><div class="grid">${grid.svg}</div></div></div>`;
+}
+function rpSolvedHTML(doc, tp, l, ti){
+  const g = getGeo(tp.example); if (!g) return [];
+  const { nx, ny, nz } = dims(g), gapMM = doc.cell;
+  const cell = Math.min(doc.cell, (112 - gapMM) / (nx + ny), (100 - gapMM) / (nz + ny));
+  const grid = gridSVG(g, { cell, gapMM, show: { alzado: true, planta: true, perfil: true }, names: { alzado: true, planta: true, perfil: true }, lang: l, hidden: doc.rp.ocultes !== false });
+  const iso = isoSVG(g, { fill: 'color', arrows: true, compact: true, guides: doc.rp.guides === true, lang: l, maxW: CONTENT_W - grid.wmm - 14, maxH: Math.min(80, Math.max(grid.hmm, 45)), maxScale: cell / 0.8165 });
+  const cell2 = Math.min(cell * 0.8, (95 - gapMM) / (nx + ny), (75 - gapMM) / (nz + ny));
+  const cgrid = gridSVG(g, { cell: cell2, gapMM: Math.min(gapMM, 6), show: { alzado: true, planta: true, perfil: true }, names: { alzado: true, planta: true, perfil: true }, lang: l, hidden: doc.rp.ocultes !== false, fill: true });
+  // tres trossos que poden caure en pàgines diferents (s1 = principi, s2 = mig, s3 = final)
+  return [`<div class="exblock rp-solved s1" data-rp="example|${ti}"><div class="rp-tag">${esc(t('rpSolved', l))}</div>
+    <div class="prow"><div class="iso">${iso.svg}</div><div class="grid">${grid.svg}</div></div></div>`,
+    `<div class="exblock rp-solved s2" data-rp="example|${ti}"><div class="rp-colrow"><div class="grid">${cgrid.svg}</div><div class="rp-coltx"><b>${esc(t('rpColViews', l))}</b>${rpColorText(g, l)}</div></div></div>`,
+    `<div class="exblock rp-solved s3"><div class="rp-how"><b>${esc(t('rpHow', l))}</b><ol>${rpParas('rpS_' + tp.key, l).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div></div>`];
+}
+// Explica què vol dir cada color que surt a la peça
+function rpColorText(g, l){
+  const present = new Set(g.tris.map(tr => faceClass(tr.n)).filter(Boolean));
+  const vin = c => c.split('').map(k => t('vin' + k, l));
+  const join = a => a.length > 1 ? a.slice(0, -1).join(', ') + t('rpAnd', l) + a[a.length - 1] : a[0];
+  return `<p>${esc(t('rpColIntro', l))}</p><ul>` + CLASS_ORDER.filter(c => present.has(c)).map(c =>
+    `<li><i style="background:${FACE_COLORS[c]}"></i><span><b>${esc(t('col' + c, l))}</b>: ${esc(t(c.length > 1 ? 'rpColN' : 'rpCol1', l).replace('{v}', join(vin(c))))}</span></li>`).join('') + '</ul>';
+}
+function rpStmtHTML(doc, ex, label, l){
+  const def = ex.statementKey || { vistas: 'stVistas', color: exOpt(doc, ex, 'freeColors') ? 'stColorFree' : 'stColor', tercera: 'stTercera', teoria: 'stTeoria' }[ex.kind];
+  return `<div class="ex-st"><span class="num">${esc(label)}</span><span class="txt">${esc(t(def, l))}</span></div>`;
+}
+function repasBlocks(doc, l, sol){
+  const blocks = [headerHTML(doc, l, sol, null)], plan = doc.rp && doc.rp.plan;
+  if (!plan){ blocks.push(`<div class="instr">${esc(t('rpNoPlan', l))}</div>`); return blocks; }
+  if (doc.instructions && !sol) blocks.push(`<div class="instr">${esc(doc.instructions).replace(/\n/g, '<br>')}</div>`);
+  const band = (n, title) => `<div class="rp-h">${n !== null ? `<span class="n">${n}</span>` : ''}${esc(title)}</div>`;
+  const hints = doc.rp.hints || {};
+  const exBlocks = (ex, label, head, key, rpRef) => {
+    ex = { ...ex, compact: true, rpRef };
+    if (hints[key] === false) ex = { ...ex, arrows: false, labels: false, nameA: false, nameP: false, nameF: false };
+    const items = exItems(doc, ex, l, sol, null);
+    blocks.push(`<div class="exblock">${head}${rpStmtHTML(doc, ex, label, l)}${items[0] || ''}</div>`);
+    items.slice(1).forEach(h => blocks.push(`<div class="exblock">${h}</div>`));
+  };
+  plan.topics.forEach((tp, ti) => {
+    const num = rpNum(plan, ti), title = band(num, t('rpT_' + tp.key, l));
+    if (!sol){
+      blocks.push(`<div class="exblock">${title}${rpExplHTML(tp, l)}</div>`);
+      if (tp.example) blocks.push(...rpSolvedHTML(doc, tp, l, ti));
+      if (tp.remind) blocks.push(rpRemindHTML(doc, tp, l, ti));
+    }
+    tp.exercises.forEach((ex, j) => exBlocks(ex, `${num}.${j + 1}`, j ? '' : sol ? title : `<div class="rp-tag you">${esc(t('rpYourTurn', l))}</div>`, tp.key, `ex|${ti}|${j}`));
+  });
+  exBlocks(plan.final, '★', band(null, t('rpFinal', l)), 'final', 'final|0|0');
+  return blocks;
+}
+Object.assign(T, {
+  repas:['Dossier de repàs','Dosier de repaso','Dosier de repaso'],
+  newRepas:['Nou dossier de repàs','Nuevo dosier de repaso','Novo dosier de repaso'],
+  rpPieces:['Peces del dossier','Piezas del dosier','Pezas do dosier'],
+  rpStart:['Peça inicial (la més fàcil)','Pieza inicial (la más fácil)','Peza inicial (a máis doada)'],
+  rpEnd:['Peça final (el nivell que vols assolir)','Pieza final (el nivel que quieres alcanzar)','Peza final (o nivel que queres acadar)'],
+  rpPer:['Peces per exercici','Piezas por ejercicio','Pezas por exercicio'],
+  rpKinds:["Tipus d'exercici",'Tipos de ejercicio','Tipos de exercicio'],
+  rpRegen:['Generar altres peces','Generar otras piezas','Xerar outras pezas'],
+  rpNoPlan:['Tria la peça inicial i la final per crear el dossier.','Elige la pieza inicial y la final para crear el dosier.','Escolle a peza inicial e a final para crear o dosier.'],
+  rpTopics:['Temes:','Temas:','Temas:'],
+  rpBusy:['Generant el dossier…','Generando el dosier…','Xerando o dosier…'],
+  rpSolHint:['Per treure només les solucions en un PDF a part, a «Generar PDF» tria «Solucionari».','Para sacar solo las soluciones en un PDF aparte, en «Generar PDF» elige «Solucionario».','Para sacar só as solucións nun PDF á parte, en «Xerar PDF» escolle «Solucionario».'],
+  rpSolved:['Exemple resolt','Ejemplo resuelto','Exemplo resolto'],
+  rpHow:['Com es fa','Cómo se hace','Como se fai'],
+  rpYourTurn:['Ara tu','Ahora tú','Agora ti'],
+  rpEuro:['Sistema europeu','Sistema europeo','Sistema europeo'],
+  yes:['Sí','Sí','Si'], no:['No','No','Non'],
+  rpOcultesOpt:['Explicar les línies ocultes en aquest dossier','Explicar las líneas ocultas en este dosier','Explicar as liñas ocultas neste dosier'],
+  rpOcultesHelp:["Sí: hi ha un tema bàsic al principi i un recordatori a cada tema nou. No: no surt cap línia oculta enlloc.",'Sí: hay un tema básico al principio y un recordatorio en cada tema nuevo. No: no sale ninguna línea oculta en ningún sitio.','Si: hai un tema básico ao principio e un recordatorio en cada tema novo. Non: non sae ningunha liña oculta en ningures.'],
+  rpRemind:['Recorda: línies ocultes','Recuerda: líneas ocultas','Lembra: liñas ocultas'],
+  rpRH_alcades:["Quan una part alta tapa un esglaó que queda darrere seu, l'aresta de l'esglaó existeix però no es veu. Mira el perfil: aquesta línia va a traços.",'Cuando una parte alta tapa un escalón que queda detrás de ella, la arista del escalón existe pero no se ve. Mira el perfil: esa línea va a trazos.','Cando unha parte alta tapa un chanzo que queda detrás dela, a aresta do chanzo existe pero non se ve. Mira o perfil: esa liña vai a trazos.'],
+  rpRH_rampa:["Si la rampa mira cap enrere o cap a la dreta, des de davant o des de l'esquerra queda amagada: les seves arestes es dibuixen a traços a la vista des de la qual no es veu.",'Si la rampa mira hacia atrás o hacia la derecha, desde delante o desde la izquierda queda escondida: sus aristas se dibujan a trazos en la vista desde la que no se ve.','Se a rampla mira cara a atrás ou cara á dereita, desde diante ou desde a esquerda queda agochada: as súas arestas debúxanse a trazos na vista desde a que non se ve.'],
+  rpRH_xamfra:["Si el xamfrà és en una cantonada del darrere o de la dreta, a la planta continua veient-se la diagonal, però a l'alçat o al perfil la seva aresta vertical queda amagada i va a traços.",'Si el chaflán está en una esquina de detrás o de la derecha, en la planta se sigue viendo la diagonal, pero en el alzado o en el perfil su arista vertical queda escondida y va a trazos.','Se o chafrán está nunha esquina de atrás ou da dereita, na planta segue véndose a diagonal, pero no alzado ou no perfil a súa aresta vertical queda agochada e vai a trazos.'],
+  rpRH_cantonada:["Si la cantonada retallada és al darrere o a la dreta, des de dalt es continua veient el triangle, però a l'alçat o al perfil queda amagat: les seves arestes es dibuixen a traços.",'Si la esquina recortada está detrás o a la derecha, desde arriba se sigue viendo el triángulo, pero en el alzado o en el perfil queda escondido: sus aristas se dibujan a trazos.','Se a esquina recortada está detrás ou á dereita, desde arriba segue véndose o triángulo, pero no alzado ou no perfil queda agochado: as súas arestas debúxanse a trazos.'],
+  rpSwapHint:['Clic dret sobre una peça de la vista prèvia (exemples i exercicis) per canviar-la.','Clic derecho sobre una pieza de la vista previa (ejemplos y ejercicios) para cambiarla.','Clic dereito sobre unha peza da vista previa (exemplos e exercicios) para cambiala.'],
+  rpSwapSimilar:['Canviar per una de semblant (3 opcions)','Cambiar por una parecida (3 opciones)','Cambiar por unha parecida (3 opcións)'],
+  rpSwapLib:['Triar una peça de la biblioteca','Elegir una pieza de la biblioteca','Escoller unha peza da biblioteca'],
+  rpSwapTitle:['Tria la peça nova','Elige la pieza nueva','Escolle a peza nova'],
+  rpSwapMore:['Unes altres 3','Otras 3','Outras 3'],
+  rpSwapNone:["No s'han trobat peces semblants. Prova «Unes altres 3» o tria'n una de la biblioteca.",'No se han encontrado piezas parecidas. Prueba «Otras 3» o elige una de la biblioteca.','Non se atoparon pezas parecidas. Proba «Outras 3» ou escolle unha da biblioteca.'],
+  rpFromZero:['On comença el dossier','Dónde empieza el dosier','Onde comeza o dosier'],
+  rpFromStart:['Al nivell de la peça inicial','En el nivel de la pieza inicial','No nivel da peza inicial'],
+  rpFromZeroBtn:['Des de zero','Desde cero','Desde cero'],
+  rpFromZeroHelp:["Al nivell de la peça inicial: no s'expliquen les coses que la peça inicial ja té (si és senzilla, comença igualment des de zero).",'En el nivel de la pieza inicial: no se explica lo que la pieza inicial ya tiene (si es sencilla, empieza igualmente desde cero).','No nivel da peza inicial: non se explica o que a peza inicial xa ten (se é sinxela, comeza igualmente desde cero).'],
+  rpSkipped:["No s'expliquen els temes que la peça inicial ja té.",'No se explican los temas que la pieza inicial ya tiene.','Non se explican os temas que a peza inicial xa ten.'],
+  rpT_start:['Punt de partida: la peça inicial','Punto de partida: la pieza inicial','Punto de partida: a peza inicial'],
+  rpX_start:["Comencem amb una peça que ja saps dibuixar. Repassa com són les seves vistes abans de passar als temes nous.",'Empezamos con una pieza que ya sabes dibujar. Repasa cómo son sus vistas antes de pasar a los temas nuevos.','Comezamos cunha peza que xa sabes debuxar. Repasa como son as súas vistas antes de pasar aos temas novos.'],
+  rpS_start:[
+    "Mira la peça des de cada fletxa: ALÇAT (davant), PLANTA (dalt) i PERFIL (esquerra).\nCol·loca cada vista al seu lloc: la planta a sota de l'alçat i el perfil a la seva dreta.\nComprova les mides comptant quadres: han de coincidir entre vistes.",
+    "Mira la pieza desde cada flecha: ALZADO (delante), PLANTA (arriba) y PERFIL (izquierda).\nColoca cada vista en su sitio: la planta debajo del alzado y el perfil a su derecha.\nComprueba las medidas contando cuadros: deben coincidir entre vistas.",
+    "Mira a peza desde cada frecha: ALZADO (diante), PLANTA (arriba) e PERFIL (esquerda).\nColoca cada vista no seu sitio: a planta debaixo do alzado e o perfil á súa dereita.\nComproba as medidas contando cadros: deben coincidir entre vistas."],
+  rpExPerTopic:['Exercicis de cada tema','Ejercicios de cada tema','Exercicios de cada tema'],
+  rpExPerTopicHelp:["Canvia el tipus, el nombre de peces o afegeix i treu exercicis. Si tornes a generar les peces, es manté el que hagis triat aquí.",'Cambia el tipo, el número de piezas o añade y quita ejercicios. Si vuelves a generar las piezas, se mantiene lo que hayas elegido aquí.','Cambia o tipo, o número de pezas ou engade e quita exercicios. Se volves xerar as pezas, mantense o que escolleses aquí.'],
+  rpPiece1:['peça','pieza','peza'], rpPieceN:['peces','piezas','pezas'],
+  rpGuides:['Guies discontínues a les perspectives','Guías discontinuas en las perspectivas','Guías descontinuas nas perspectivas'],
+  rpGuidesHelp:["Per a tot el dossier. Després pots treure-les o posar-les a cada exercici (casella «Guies»).",'Para todo el dosier. Después puedes quitarlas o ponerlas en cada ejercicio (casilla «Guías»).','Para todo o dosier. Despois podes quitalas ou poñelas en cada exercicio (caixa «Guías»).'],
+  rpGuidesShort:['Guies','Guías','Guías'],
+  rpHints:['Pistes als exercicis (fletxes i noms de les vistes)','Pistas en los ejercicios (flechas y nombres de las vistas)','Pistas nos exercicios (frechas e nomes das vistas)'],
+  rpHintsHelp:["Desmarca un tema perquè els seus exercicis surtin sense dir quina vista és cadascuna.",'Desmarca un tema para que sus ejercicios salgan sin decir qué vista es cada una.','Desmarca un tema para que os seus exercicios saian sen dicir que vista é cada unha.'],
+  rpColViews:['Les vistes per colors','Las vistas por colores','As vistas por cores'],
+  rpColIntro:["Cada cara té el mateix color a la perspectiva i a les vistes. Així pots seguir una cara d'una vista a l'altra:",'Cada cara tiene el mismo color en la perspectiva y en las vistas. Así puedes seguir una cara de una vista a otra:','Cada cara ten a mesma cor na perspectiva e nas vistas. Así podes seguir unha cara dunha vista a outra:'],
+  rpCol1:['cares que només es veuen {v}.','caras que solo se ven {v}.','caras que só se ven {v}.'],
+  rpColN:['cares inclinades que es veuen {v}: és la mateixa cara a cada vista.','caras inclinadas que se ven {v}: es la misma cara en cada vista.','caras inclinadas que se ven {v}: é a mesma cara en cada vista.'],
+  rpAnd:[' i ',' y ',' e '],
+  vinA:["a l'alçat",'en el alzado','no alzado'], vinP:['a la planta','en la planta','na planta'], vinF:['al perfil','en el perfil','no perfil'],
+  colA:['Vermell','Rojo','Vermello'], colP:['Groc','Amarillo','Amarelo'], colF:['Blau cel','Azul celeste','Azul celeste'],
+  colAP:['Taronja','Naranja','Laranxa'], colFP:['Verd','Verde','Verde'], colAF:['Blau fosc','Azul oscuro','Azul escuro'], colAFP:['Rosa fosc','Rosa oscuro','Rosa escuro'],
+  rpFinal:['Exercici final','Ejercicio final','Exercicio final'],
+  rpFinalSt:["Dibuixa l'alçat, la planta i el perfil esquerre d'aquesta peça. Fes servir tot el que has repassat.",'Dibuja el alzado, la planta y el perfil izquierdo de esta pieza. Usa todo lo que has repasado.','Debuxa o alzado, a planta e o perfil esquerdo desta peza. Usa todo o que repasaches.'],
+  rpT_intro:['Què són les vistes?','¿Qué son las vistas?','Que son as vistas?'],
+  rpT_cubs:['Peces fetes de cubs','Piezas hechas de cubos','Pezas feitas de cubos'],
+  rpT_alcades:['Peces amb diverses alçades','Piezas con varias alturas','Pezas con varias alturas'],
+  rpT_rampa:['Cares inclinades (rampes)','Caras inclinadas (rampas)','Caras inclinadas (ramplas)'],
+  rpT_rampaAP:["Cares inclinades que es veuen a l'alçat i a la planta","Caras inclinadas que se ven en el alzado y en la planta","Caras inclinadas que se ven no alzado e na planta"],
+  rpT_rampaFP:["Cares inclinades que es veuen al perfil i a la planta","Caras inclinadas que se ven en el perfil y en la planta","Caras inclinadas que se ven no perfil e na planta"],
+  rpT_xamfra:["Cares inclinades que es veuen a l'alçat i al perfil","Caras inclinadas que se ven en el alzado y en el perfil","Caras inclinadas que se ven no alzado e no perfil"],
+  rpT_cantonada:['Cares inclinades que es veuen a les tres vistes','Caras inclinadas que se ven en las tres vistas','Caras inclinadas que se ven nas tres vistas'],
+  rpX_rampaAP:[
+    "Una rampa és una cara inclinada que talla la peça en diagonal. Comencem per les que miren cap endavant i cap amunt.\nDes del costat (perfil) es veu de cantell: és una línia inclinada que creua els quadres de cantonada a cantonada.\nA l'alçat i a la planta es veu com una cara: un rectangle. Per això, en acolorir, porta el color d'alçat + planta (taronja).",
+    "Una rampa es una cara inclinada que corta la pieza en diagonal. Empezamos por las que miran hacia delante y hacia arriba.\nDesde el lado (perfil) se ve de canto: es una línea inclinada que cruza los cuadros de esquina a esquina.\nEn el alzado y en la planta se ve como una cara: un rectángulo. Por eso, al colorear, lleva el color de alzado + planta (naranja).",
+    "Unha rampla é unha cara inclinada que corta a peza en diagonal. Comezamos polas que miran cara a diante e cara a arriba.\nDesde o lado (perfil) vese de canto: é unha liña inclinada que cruza os cadros de esquina a esquina.\nNo alzado e na planta vese como unha cara: un rectángulo. Por iso, ao colorear, leva a cor de alzado + planta (laranxa)."],
+  rpS_rampaAP:[
+    "Al perfil, dibuixa la diagonal de la rampa.\nA l'alçat i a la planta, dibuixa el rectangle de la rampa amb la seva línia de dalt i la de baix.\nComprova que la rampa ocupa les mateixes files o columnes a les tres vistes.",
+    "En el perfil, dibuja la diagonal de la rampa.\nEn el alzado y en la planta, dibuja el rectángulo de la rampa con su línea de arriba y la de abajo.\nComprueba que la rampa ocupa las mismas filas o columnas en las tres vistas.",
+    "No perfil, debuxa a diagonal da rampla.\nNo alzado e na planta, debuxa o rectángulo da rampla coa súa liña de arriba e a de abaixo.\nComproba que a rampla ocupa as mesmas filas ou columnas nas tres vistas."],
+  rpX_rampaFP:[
+    "Ara la rampa mira cap a l'esquerra i cap amunt.\nDes de davant (alçat) es veu de cantell: és una línia inclinada que creua els quadres de cantonada a cantonada.\nAl perfil i a la planta es veu com un rectangle. En acolorir porta el color de perfil + planta (verd).",
+    "Ahora la rampa mira hacia la izquierda y hacia arriba.\nDesde delante (alzado) se ve de canto: es una línea inclinada que cruza los cuadros de esquina a esquina.\nEn el perfil y en la planta se ve como un rectángulo. Al colorear lleva el color de perfil + planta (verde).",
+    "Agora a rampla mira cara á esquerda e cara a arriba.\nDesde diante (alzado) vese de canto: é unha liña inclinada que cruza os cadros de esquina a esquina.\nNo perfil e na planta vese como un rectángulo. Ao colorear leva a cor de perfil + planta (verde)."],
+  rpS_rampaFP:[
+    "A l'alçat, dibuixa la diagonal de la rampa.\nAl perfil i a la planta, dibuixa el rectangle de la rampa.\nComprova que la rampa ocupa les mateixes files o columnes a les tres vistes.",
+    "En el alzado, dibuja la diagonal de la rampa.\nEn el perfil y en la planta, dibuja el rectángulo de la rampa.\nComprueba que la rampa ocupa las mismas filas o columnas en las tres vistas.",
+    "No alzado, debuxa a diagonal da rampla.\nNo perfil e na planta, debuxa o rectángulo da rampla.\nComproba que a rampla ocupa as mesmas filas ou columnas nas tres vistas."],
+  rpRH_rampaAP:["Si la rampa mira cap enrere, des de davant queda amagada: a l'alçat, la seva aresta de baix va a traços.",'Si la rampa mira hacia atrás, desde delante queda escondida: en el alzado, su arista de abajo va a trazos.','Se a rampla mira cara a atrás, desde diante queda agochada: no alzado, a súa aresta de abaixo vai a trazos.'],
+  rpRH_rampaFP:["Si la rampa mira cap a la dreta, des de l'esquerra queda amagada: al perfil, la seva aresta de baix va a traços.",'Si la rampa mira hacia la derecha, desde la izquierda queda escondida: en el perfil, su arista de abajo va a trazos.','Se a rampla mira cara á dereita, desde a esquerda queda agochada: no perfil, a súa aresta de abaixo vai a trazos.'],
+  rpT_ocultes:['Línies ocultes','Líneas ocultas','Liñas ocultas'],
+  rpX_intro:[
+    "Una vista és el dibuix d'una peça tal com es veu quan la mirem de cara des d'una direcció, sense perspectiva: només es veuen les cares que queden davant i cada aresta es dibuixa com una línia.\nEn dibuix tècnic fem servir tres vistes: l'alçat (mirant des de davant), la planta (mirant des de dalt) i el perfil esquerre (mirant des de l'esquerra).\nAl sistema europeu sempre es col·loquen igual: l'alçat a dalt a l'esquerra, la planta a sota de l'alçat i el perfil esquerre a la dreta de l'alçat. L'alçat i la planta fan la mateixa amplada; l'alçat i el perfil, la mateixa alçada; i la planta i el perfil, la mateixa fondària.",
+    "Una vista es el dibujo de una pieza tal como se ve cuando la miramos de frente desde una dirección, sin perspectiva: solo se ven las caras que quedan delante y cada arista se dibuja como una línea.\nEn dibujo técnico usamos tres vistas: el alzado (mirando desde delante), la planta (mirando desde arriba) y el perfil izquierdo (mirando desde la izquierda).\nEn el sistema europeo se colocan siempre igual: el alzado arriba a la izquierda, la planta debajo del alzado y el perfil izquierdo a la derecha del alzado. El alzado y la planta tienen la misma anchura; el alzado y el perfil, la misma altura; y la planta y el perfil, la misma profundidad.",
+    "Unha vista é o debuxo dunha peza tal como se ve cando a miramos de fronte desde unha dirección, sen perspectiva: só se ven as caras que quedan diante e cada aresta debúxase como unha liña.\nEn debuxo técnico usamos tres vistas: o alzado (mirando desde diante), a planta (mirando desde arriba) e o perfil esquerdo (mirando desde a esquerda).\nNo sistema europeo colócanse sempre igual: o alzado arriba á esquerda, a planta debaixo do alzado e o perfil esquerdo á dereita do alzado. O alzado e a planta teñen a mesma anchura; o alzado e o perfil, a mesma altura; e a planta e o perfil, a mesma profundidade."],
+  rpS_intro:[
+    "Mira la peça des de la fletxa ALÇAT i dibuixa'n el contorn i les arestes que vegis.\nFes el mateix des de dalt (PLANTA) i des de l'esquerra (PERFIL).\nCol·loca cada vista al seu lloc: la planta a sota de l'alçat i el perfil a la seva dreta.\nComprova les mides comptant quadres: l'amplada, l'alçada i la fondària han de coincidir entre vistes.",
+    "Mira la pieza desde la flecha ALZADO y dibuja el contorno y las aristas que veas.\nHaz lo mismo desde arriba (PLANTA) y desde la izquierda (PERFIL).\nColoca cada vista en su sitio: la planta debajo del alzado y el perfil a su derecha.\nComprueba las medidas contando cuadros: la anchura, la altura y la profundidad deben coincidir entre vistas.",
+    "Mira a peza desde a frecha ALZADO e debuxa o contorno e as arestas que vexas.\nFai o mesmo desde arriba (PLANTA) e desde a esquerda (PERFIL).\nColoca cada vista no seu sitio: a planta debaixo do alzado e o perfil á súa dereita.\nComproba as medidas contando cadros: a anchura, a altura e a profundidade deben coincidir entre vistas."],
+  rpX_cubs:[
+    "Aquestes peces estan fetes de cubs iguals. A la quadrícula, el costat de cada cub mesura un quadre.\nCada cara de cub que veus des d'una direcció és un quadrat a la vista. Si diverses cares són al mateix pla i juntes, formen una sola cara: entre elles no es dibuixa cap línia.\nNomés es dibuixa una línia on hi ha una aresta de veritat: la vora de la peça o un lloc on canvia l'alçada o la fondària.",
+    "Estas piezas están hechas de cubos iguales. En la cuadrícula, el lado de cada cubo mide un cuadro.\nCada cara de cubo que ves desde una dirección es un cuadrado en la vista. Si varias caras están en el mismo plano y juntas, forman una sola cara: entre ellas no se dibuja ninguna línea.\nSolo se dibuja una línea donde hay una arista de verdad: el borde de la pieza o un sitio donde cambia la altura o la profundidad.",
+    "Estas pezas están feitas de cubos iguais. Na cuadrícula, o lado de cada cubo mide un cadro.\nCada cara de cubo que ves desde unha dirección é un cadrado na vista. Se varias caras están no mesmo plano e xuntas, forman unha soa cara: entre elas non se debuxa ningunha liña.\nSó se debuxa unha liña onde hai unha aresta de verdade: o bordo da peza ou un sitio onde cambia a altura ou a profundidade."],
+  rpS_cubs:[
+    "Compta quants cubs té la peça d'amplada, de fondària i d'alçada.\nDibuixa primer el contorn de cada vista amb aquestes mides.\nAfegeix les línies interiors només on la peça canvia d'alçada o de fondària.",
+    "Cuenta cuántos cubos tiene la pieza de ancho, de fondo y de alto.\nDibuja primero el contorno de cada vista con esas medidas.\nAñade las líneas interiores solo donde la pieza cambia de altura o de profundidad.",
+    "Conta cantos cubos ten a peza de ancho, de fondo e de alto.\nDebuxa primeiro o contorno de cada vista con esas medidas.\nEngade as liñas interiores só onde a peza cambia de altura ou de profundidade."],
+  rpX_alcades:[
+    "Quan la peça té esglaons, cada esglaó deixa una línia a les vistes.\nA la planta, una línia separa dues zones que són a alçades diferents. A l'alçat i al perfil, les línies marquen on comença cada esglaó.\nCompte: a la planta veus quines zones són diferents, però no quant fan d'alt; a l'alçat veus l'alçada, però no si una part és davant o darrere. Per això calen les tres vistes.",
+    "Cuando la pieza tiene escalones, cada escalón deja una línea en las vistas.\nEn la planta, una línea separa dos zonas que están a alturas distintas. En el alzado y en el perfil, las líneas marcan dónde empieza cada escalón.\nOjo: en la planta ves qué zonas son distintas, pero no cuánto miden de alto; en el alzado ves la altura, pero no si una parte está delante o detrás. Por eso hacen falta las tres vistas.",
+    "Cando a peza ten chanzos, cada chanzo deixa unha liña nas vistas.\nNa planta, unha liña separa dúas zonas que están a alturas distintas. No alzado e no perfil, as liñas marcan onde empeza cada chanzo.\nOllo: na planta ves que zonas son distintas, pero non canto miden de alto; no alzado ves a altura, pero non se unha parte está diante ou detrás. Por iso fan falta as tres vistas."],
+  rpS_alcades:[
+    "Comença per la planta: cada zona separada per línies és una alçada diferent.\nA l'alçat, dibuixa cada esglaó a la seva alçada comptant quadres.\nAl perfil, comprova que les alçades coincideixen amb les de l'alçat.",
+    "Empieza por la planta: cada zona separada por líneas es una altura distinta.\nEn el alzado, dibuja cada escalón a su altura contando cuadros.\nEn el perfil, comprueba que las alturas coinciden con las del alzado.",
+    "Comeza pola planta: cada zona separada por liñas é unha altura distinta.\nNo alzado, debuxa cada chanzo á súa altura contando cadros.\nNo perfil, comproba que as alturas coinciden coas do alzado."],
+  rpX_rampa:[
+    "Una rampa és una cara inclinada que talla la peça en diagonal.\nDes d'un costat es veu de cantell, com una línia inclinada que creua els quadres de cantonada a cantonada. Des de les altres dues direccions es veu com una cara: un rectangle.\nPer això, en acolorir, una rampa que mira cap endavant i cap amunt porta el color d'alçat + planta: es veu a les dues vistes.",
+    "Una rampa es una cara inclinada que corta la pieza en diagonal.\nDesde un lado se ve de canto, como una línea inclinada que cruza los cuadros de esquina a esquina. Desde las otras dos direcciones se ve como una cara: un rectángulo.\nPor eso, al colorear, una rampa que mira hacia delante y hacia arriba lleva el color de alzado + planta: se ve en las dos vistas.",
+    "Unha rampla é unha cara inclinada que corta a peza en diagonal.\nDesde un lado vese de canto, como unha liña inclinada que cruza os cadros de esquina a esquina. Desde as outras dúas direccións vese como unha cara: un rectángulo.\nPor iso, ao colorear, unha rampla que mira cara a diante e cara a arriba leva a cor de alzado + planta: vese nas dúas vistas."],
+  rpS_rampa:[
+    "Busca la vista on la rampa es veu de cantell: allà és una línia diagonal.\nA les altres dues vistes, dibuixa el rectangle de la rampa amb la seva línia de dalt i la de baix.\nComprova que la diagonal va de cantonada a cantonada dels quadres.",
+    "Busca la vista en la que la rampa se ve de canto: allí es una línea diagonal.\nEn las otras dos vistas, dibuja el rectángulo de la rampa con su línea de arriba y la de abajo.\nComprueba que la diagonal va de esquina a esquina de los cuadros.",
+    "Busca a vista na que a rampla se ve de canto: alí é unha liña diagonal.\nNas outras dúas vistas, debuxa o rectángulo da rampla coa súa liña de arriba e a de abaixo.\nComproba que a diagonal vai de esquina a esquina dos cadros."],
+  rpX_xamfra:[
+    "Un xamfrà vertical talla una cantonada de la peça de dalt a baix, com si la llimessis.\nDes de dalt es veu de cantell: a la planta és una línia diagonal.\nA l'alçat i al perfil es veu com una cara: un rectangle que ocupa tota l'alçada del tall. En acolorir porta el color d'alçat + perfil (blau fosc).",
+    "Un chaflán vertical corta una esquina de la pieza de arriba abajo, como si la limaras.\nDesde arriba se ve de canto: en la planta es una línea diagonal.\nEn el alzado y en el perfil se ve como una cara: un rectángulo que ocupa toda la altura del corte. Al colorear lleva el color de alzado + perfil (azul oscuro).",
+    "Un chafrán vertical corta unha esquina da peza de arriba abaixo, coma se a limases.\nDesde arriba vese de canto: na planta é unha liña diagonal.\nNo alzado e no perfil vese como unha cara: un rectángulo que ocupa toda a altura do corte. Ao colorear leva a cor de alzado + perfil (azul escuro)."],
+  rpS_xamfra:[
+    "A la planta, dibuixa la diagonal que talla la cantonada.\nA l'alçat i al perfil, dibuixa la línia vertical on comença el xamfrà.\nComprova que el tall fa el mateix d'alt a l'alçat i al perfil.",
+    "En la planta, dibuja la diagonal que corta la esquina.\nEn el alzado y en el perfil, dibuja la línea vertical donde empieza el chaflán.\nComprueba que el corte mide lo mismo de alto en el alzado y en el perfil.",
+    "Na planta, debuxa a diagonal que corta a esquina.\nNo alzado e no perfil, debuxa a liña vertical onde empeza o chafrán.\nComproba que o corte mide o mesmo de alto no alzado e no perfil."],
+  rpX_cantonada:[
+    "Una cantonada retallada és un tall inclinat que s'emporta una punta d'un cub.\nLa cara del tall és un triangle i no es veu de cantell des de cap de les tres direccions: apareix com un triangle a l'alçat, a la planta i al perfil.\nPer això, en acolorir, porta el color de les tres vistes (rosa fosc).",
+    "Una esquina recortada es un corte inclinado que se lleva una punta de un cubo.\nLa cara del corte es un triángulo y no se ve de canto desde ninguna de las tres direcciones: aparece como un triángulo en el alzado, en la planta y en el perfil.\nPor eso, al colorear, lleva el color de las tres vistas (rosa oscuro).",
+    "Unha esquina recortada é un corte inclinado que leva unha punta dun cubo.\nA cara do corte é un triángulo e non se ve de canto desde ningunha das tres direccións: aparece como un triángulo no alzado, na planta e no perfil.\nPor iso, ao colorear, leva a cor das tres vistas (rosa escuro)."],
+  rpS_cantonada:[
+    "Localitza a la perspectiva el cub amb la punta retallada.\nA cada vista, busca el quadre d'aquest cub i dibuixa la diagonal que forma el triangle.\nComprova que el triangle apareix a les tres vistes.",
+    "Localiza en la perspectiva el cubo con la punta recortada.\nEn cada vista, busca el cuadro de ese cubo y dibuja la diagonal que forma el triángulo.\nComprueba que el triángulo aparece en las tres vistas.",
+    "Localiza na perspectiva o cubo coa punta recortada.\nEn cada vista, busca o cadro dese cubo e debuxa a diagonal que forma o triángulo.\nComproba que o triángulo aparece nas tres vistas."],
+  rpX_ocultes:[
+    "De vegades una aresta existeix però queda tapada per una altra part de la peça. No es veu, però es dibuixa amb línia discontínua (a traços).\nPassa, per exemple, quan mires la peça des de l'esquerra i una part alta tapa un esglaó que queda més a la dreta: la seva aresta existeix, però no la veus.\nLes arestes visibles es dibuixen amb línia contínua; les ocultes, a traços. A cada tema nou hi trobaràs un recordatori.\nSi una línia oculta coincideix amb una de visible, només es dibuixa la visible.",
+    "A veces una arista existe pero queda tapada por otra parte de la pieza. No se ve, pero se dibuja con línea discontinua (a trazos).\nPasa, por ejemplo, cuando miras la pieza desde la izquierda y una parte alta tapa un escalón que queda más a la derecha: su arista existe, pero no la ves.\nLas aristas visibles se dibujan con línea continua; las ocultas, a trazos. En cada tema nuevo encontrarás un recordatorio.\nSi una línea oculta coincide con una visible, solo se dibuja la visible.",
+    "Ás veces unha aresta existe pero queda tapada por outra parte da peza. Non se ve, pero debúxase con liña descontinua (a trazos).\nPasa, por exemplo, cando miras a peza desde a esquerda e unha parte alta tapa un chanzo que queda máis á dereita: a súa aresta existe, pero non a ves.\nAs arestas visibles debúxanse con liña continua; as ocultas, a trazos. En cada tema novo atoparás un recordatorio.\nSe unha liña oculta coincide cunha visible, só se debuxa a visible."],
+  rpS_ocultes:[
+    "Dibuixa primer totes les línies que es veuen.\nImagina la peça transparent i busca les arestes que queden darrere.\nDibuixa aquestes arestes a traços, sense tapar cap línia visible.",
+    "Dibuja primero todas las líneas que se ven.\nImagina la pieza transparente y busca las aristas que quedan detrás.\nDibuja esas aristas a trazos, sin tapar ninguna línea visible.",
+    "Debuxa primeiro todas as liñas que se ven.\nImaxina a peza transparente e busca as arestas que quedan detrás.\nDebuxa esas arestas a trazos, sen tapar ningunha liña visible."],
+});
+
+/* ---------- exercicis de cada tema: afegir, treure, tipus i nombre de peces ---------- */
+function rpExEditorHTML(plan){
+  const kinds = RP_KINDS;
+  return `<div class="field"><span>${esc(t('rpExPerTopic'))}</span><small class="muted">${esc(t('rpExPerTopicHelp'))}</small>` +
+    plan.topics.map((tp, ti) => `<div class="rp-tex" data-rti="${ti}"><b>${rpNum(plan, ti)}. ${esc(t('rpT_' + tp.key))}</b>` +
+      tp.exercises.map((ex, j) => `<div class="rp-exrow" data-rej="${j}"><span class="muted">${rpNum(plan, ti)}.${j + 1}</span>
+        <select data-rek="1">${kinds.map(([k, lab]) => `<option value="${k}" ${k === ex.kind ? 'selected' : ''}>${esc(t(lab))}</option>`).join('')}</select>
+        ${ex.kind === 'teoria' ? '<span></span>' : `<select data-ren="1" title="${esc(t('rpPer'))}">${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === ex.pieces.length ? 'selected' : ''}>${n} ${esc(t(n === 1 ? 'rpPiece1' : 'rpPieceN'))}</option>`).join('')}</select>`}
+        <label class="check" style="margin:0;font-size:12px" title="${esc(t('optGuides'))}"><input type="checkbox" data-reg="1" ${ex.guides ? 'checked' : ''}><span>${esc(t('rpGuidesShort'))}</span></label>
+        <button type="button" class="btn sm ghost danger" data-rdel="1" title="${esc(t('del'))}">✕</button></div>`).join('') +
+      `<button type="button" class="btn sm" data-radd="1">＋ ${esc(t('addEx'))}</button></div>`).join('') + '</div>';
+}
+// peces noves per a un tema, que compleixin les mateixes regles que les generades amb el dossier
+function rpNewPieces(plan, tp, n){
+  const avoid = new Set(rpAllPieces(plan).map(pieceKey)), out = [];
+  const ok = p => { const g = p && getGeo(p); if (!g || !topsVisible(p)) return false; const h = realHidden(g); return tp.mEx === 'any' || (tp.mEx === 'yes' ? h : !h); };
+  for (let a = 0; out.length < n && a < n * 25; a++){
+    const p = tp.spec ? generateFrom(tp.spec) : tp.example ? pieceVariants(tp.example, 1, avoid, tp.kinds)[0] : null;
+    if (!p) continue;
+    const k = pieceKey(p); if (avoid.has(k) || !ok(p)) continue;
+    avoid.add(k); out.push(rpCore(p));
+  }
+  return out;
+}
+function rpExEdit(el){
+  const rp = rpInit(curDoc), plan = rp.plan; if (!plan) return;
+  const ti = +el.closest('[data-rti]').dataset.rti, tp = plan.topics[ti], row = el.closest('[data-rej]'), j = row ? +row.dataset.rej : -1, ex = row && tp.exercises[j];
+  const fill = (e, n) => { if (e.pieces.length > n) e.pieces = e.pieces.slice(0, n); else e.pieces.push(...rpNewPieces(plan, tp, n - e.pieces.length)); };
+  const setKind = (e, kind) => {
+    e.kind = kind; e.statement = ''; delete e.statementKey;
+    if (kind === 'teoria') e.pieces = [tp.example || e.pieces[0]].filter(Boolean);
+    else if (!e.pieces.length || (e.pieces.length === 1 && tp.example && pieceKey(e.pieces[0]) === pieceKey(tp.example))) { e.pieces = []; fill(e, rp.per || 2); }
+    if (kind === 'color'){ e.model = tp.example; e.freeColors = false; } else { e.model = ''; e.freeColors = true; }
+  };
+  if (el.dataset.radd){ const e = { ...newExercise('vistas'), pieces: [], hidden: rp.ocultes !== false, showIso: true, missing: ['alzado', 'planta', 'perfil'][rnd(3)] }; fill(e, rp.per || 2); tp.exercises.push(e); }
+  else if (el.dataset.rdel) tp.exercises.splice(j, 1);
+  else if (el.dataset.rek) setKind(ex, el.value);
+  else if (el.dataset.ren) fill(ex, +el.value);
+  else if (el.dataset.reg) ex.guides = el.checked;
+  // es recorda l'estructura per quan es tornin a generar les peces
+  rp.layout = { ...(rp.layout || {}), [tp.key]: tp.exercises.map(e => ({ kind: e.kind, n: e.pieces.length, guides: !!e.guides })) };
+  renderDocForm(); docChanged();
+}
+
+/* ---------- canviar una peça del dossier (clic dret a la vista prèvia) ---------- */
+// ref: "example|ti", "remind|ti", "ex|ti|j|i" o "final|0|0|i"
+function rpSlot(plan, ref){
+  const [kind, a, b, c] = ref.split('|'), ti = +a, tp = kind === 'final' ? null : plan.topics[ti];
+  if (kind === 'example' || kind === 'remind'){
+    return { tp, mode: kind === 'remind' ? 'yes' : tp.mExample, get: () => tp[kind], set: p => {
+      const old = pieceKey(tp[kind]);
+      tp[kind] = p;
+      // la peça model de l'exercici d'acolorir i la de la taula de teoria eren aquest mateix exemple
+      if (kind === 'example') tp.exercises.forEach(ex => { if (ex.model && pieceKey(ex.model) === old) ex.model = p; ex.pieces = ex.pieces.map(q => q && ex.kind === 'teoria' && pieceKey(q) === old ? p : q); });
+    } };
+  }
+  const ex = kind === 'final' ? plan.final : tp.exercises[+b], i = kind === 'final' ? +b : +c;
+  return { tp, mode: kind === 'final' ? 'any' : tp.mEx, get: () => ex.pieces[i], set: p => { ex.pieces[i] = p; } };
+}
+function rpAllPieces(plan){
+  const all = [plan.final, ...plan.topics.flatMap(tp => [tp.example, tp.remind, ...tp.exercises.flatMap(ex => [...ex.pieces, ex.model])])];
+  return [...all.flatMap(x => x && x.pieces ? x.pieces : [x])].filter(p => p && p.cubes);
+}
+function rpSimilar(plan, slot, n = 3){
+  const cur = slot.get(), tp = slot.tp, avoid = new Set(rpAllPieces(plan).map(pieceKey)), out = [];
+  const ok = p => { const g = p && getGeo(p); if (!g || !topsVisible(p)) return false; const h = realHidden(g); return slot.mode === 'any' || (slot.mode === 'yes' ? h : !h); };
+  const push = p => { const k = pieceKey(p); if (avoid.has(k) || !ok(p)) return; avoid.add(k); out.push(rpCore(p)); };
+  if (cur) for (const v of pieceVariants(cur, n * 3, avoid, tp ? tp.kinds : null)){ if (out.length >= n) break; push(v); }
+  for (let a = 0; out.length < n && tp && tp.spec && a < 40; a++){ const p = generateFrom(tp.spec); if (p) push(p); }
+  return out;
+}
+let rpSwap = null; // { ref, slot, mode: 'similar' | 'lib', options }
+function rpOpenSwap(mode){
+  const plan = curDoc && curDoc.rp && curDoc.rp.plan; if (!plan || !rpSwap) return;
+  rpSwap.mode = mode; rpSwap.slot = rpSlot(plan, rpSwap.ref);
+  $('#rpswap-more').style.display = mode === 'similar' ? '' : 'none';
+  const dlg = $('#dlg-rpswap'); if (!dlg.open) dlg.showModal();
+  if (mode === 'lib'){ rpSwap.options = state.pieces.map(p => rpCore(p)); rpSwap.names = state.pieces.map(p => p.name); rpRenderSwap(); return; }
+  $('#rpswap-list').innerHTML = `<p class="muted">${esc(t('rpBusy'))}</p>`;
+  setTimeout(() => { rpSwap.options = rpSimilar(plan, rpSwap.slot); rpSwap.names = null; rpRenderSwap(); }, 30);
+}
+function rpRenderSwap(){
+  const o = rpSwap.options;
+  $('#rpswap-list').className = 'rpswap' + (rpSwap.mode === 'lib' ? ' lib' : '');
+  $('#rpswap-list').innerHTML = o.length ? o.map((p, i) => `<button type="button" data-swi="${i}"><div class="th">${thumbOf(p)}</div>${rpSwap.names ? `<span>${esc(rpSwap.names[i])}</span>` : ''}</button>`).join('')
+    : `<p class="muted">${esc(t('rpSwapNone'))}</p>`;
+}
+function bindRpSwap(){
+  const menu = $('#rp-ctx');
+  $('#doc-preview').addEventListener('contextmenu', e => {
+    const el = e.target.closest('[data-rp]'); if (!el || !curDoc || curDoc.type !== 'repas') return;
+    e.preventDefault();
+    rpSwap = { ref: el.dataset.rp };
+    menu.style.left = Math.min(e.clientX, innerWidth - 300) + 'px'; menu.style.top = Math.min(e.clientY, innerHeight - 100) + 'px';
+    menu.classList.add('on');
+  });
+  const hide = () => menu.classList.remove('on');
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) hide(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  window.addEventListener('scroll', hide, true);
+  menu.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; hide(); rpOpenSwap(b.dataset.act); });
+  $('#rpswap-more').onclick = () => rpOpenSwap('similar');
+  $('#rpswap-cancel').onclick = () => $('#dlg-rpswap').close();
+  $('#rpswap-list').addEventListener('click', e => {
+    const b = e.target.closest('[data-swi]'); if (!b || !rpSwap) return;
+    rpSwap.slot.set(clone(rpSwap.options[+b.dataset.swi]));
+    $('#dlg-rpswap').close(); docChanged();
+  });
 }
 function exportPDF(){
   const l = uiLang, content = $('#exp-content').value, isExam = curDoc.type === 'examen';
@@ -1604,7 +2530,7 @@ function exportPDF(){
   if (content !== 'st') models.forEach(m => sets.push([true, m]));
   sets.forEach(([sol, m]) => paginate(curDoc, l, sol, showModel(m) || (m === 'B' ? 'B' : null)).forEach(p => root.appendChild(p)));
   const oldTitle = document.title;
-  document.title = (curDoc.title || t(isExam ? 'examen' : 'ficha', l)).replace(/[\\/:*?"<>|]/g, '');
+  document.title = (curDoc.title || t(isExam ? 'examen' : curDoc.type === 'repas' ? 'repas' : 'ficha', l)).replace(/[\\/:*?"<>|]/g, '');
   setTimeout(() => { window.print(); document.title = oldTitle; }, 150);
 }
 
@@ -1651,6 +2577,7 @@ function bindUI(){
   $('#sel-profile').onchange = async e => { state.settings.activeProfile = e.target.value; await saveSettings(); renderProfiles(); };
   $('#btn-new-fitxa').onclick = async () => { const d = newDoc('ficha'); await saveDoc(d); renderDocs(); openDoc(d); };
   $('#btn-new-exam').onclick = async () => { const d = newDoc('examen'); await saveDoc(d); renderDocs(); openDoc(d); };
+  $('#btn-new-repas').onclick = async () => { const d = newDoc('repas'); rpInit(d); await saveDoc(d); renderDocs(); openDoc(d); };
   $('#docs-list').onclick = async e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.open) openDoc(state.docs.find(d => d.id === b.dataset.open));
@@ -1658,10 +2585,37 @@ function bindUI(){
     if (b.dataset.del && confirm(t('confirmDel'))){ await DB.del('docs', b.dataset.del); state.docs = state.docs.filter(d => d.id !== b.dataset.del); if (curDoc && curDoc.id === b.dataset.del){ curDoc = null; $('#doc-editor').style.display = 'none'; $('#doc-none').style.display = ''; } renderDocs(); }
   };
   $('#btn-new-piece').onclick = () => openEditor(newPiece());
+  $('#btn-rand-piece').onclick = () => {
+    const p = generatePiece(+$('#gen-level').value); if (!p) return toast(t('randFail'));
+    p.name = nextRandName(); openEditor(p); ED.dirty = true; ED.gen = true;
+  };
+  $('#btn-rand-batch').onclick = async () => {
+    const lv = +$('#gen-level').value, n = +$('#gen-count').value, seen = new Set(state.pieces.map(pieceKey));
+    let made = 0;
+    for (let tries = 0; made < n && tries < n * 5; tries++){
+      const p = generatePiece(lv); if (!p) continue;
+      const k = pieceKey(p); if (seen.has(k)) continue;
+      seen.add(k); p.name = nextRandName(); await savePiece(p); made++;
+    }
+    $('#lib-filter').value = ''; $('#lib-search').value = ''; renderPieces(); toast(made ? `${made} ${t('randMade')}` : t('randFail'));
+  };
+  let varSrc = null;
+  $('#var-cancel').onclick = () => $('#dlg-var').close();
+  bindRpSwap();
+  $('#var-go').onclick = async () => {
+    $('#dlg-var').close();
+    const src = pieceById(varSrc); if (!src) return;
+    const n = +$('#var-count').value, vs = pieceVariants(src, n, new Set(state.pieces.map(pieceKey)));
+    const names = new Set(state.pieces.map(p => p.name));
+    let k = 1;
+    for (const v of vs){ while (names.has(`${src.name} · v${k}`)) k++; v.name = `${src.name} · v${k}`; names.add(v.name); await savePiece(v); }
+    renderPieces(); toast(vs.length < n ? `${t('varFew')} ${vs.length}` : `${vs.length} ${t('randMade')}`);
+  };
   $('#lib-search').oninput = renderPieces; $('#lib-filter').onchange = renderPieces;
   $('#pieces-list').onclick = async e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.edit) openEditor(pieceById(b.dataset.edit));
+    if (b.dataset.var){ varSrc = b.dataset.var; $('#dlg-var').showModal(); }
     if (b.dataset.dup){ const p = clone(pieceById(b.dataset.dup)); p.id = uid(); p.name += ' ' + t('copyOf'); await savePiece(p); renderPieces(); }
     if (b.dataset.del && confirm(t('confirmDel'))){ await DB.del('pieces', b.dataset.del); state.pieces = state.pieces.filter(p => p.id !== b.dataset.del); renderPieces(); }
   };
