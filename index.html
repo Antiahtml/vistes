@@ -86,6 +86,7 @@ main{padding:18px}
 #doc-preview [data-rp]:hover{outline:2px dashed #2f5fa8;outline-offset:2px;border-radius:4px}
 .ctxmenu{position:fixed;z-index:1000;display:none;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;min-width:260px}
 .ctxmenu.on{display:flex}
+.ed-docbanner{background:#f4f7fc;border:1px solid #2f5fa8;color:#23477e;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:600;margin-bottom:8px}
 .ctxmenu button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:7px;font-weight:600}
 .ctxmenu button:hover{background:var(--accent-soft)}
 .rpswap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;max-height:60vh;overflow:auto}
@@ -374,6 +375,7 @@ var t=setInterval(function(){var l=document.getElementById("loading");if(!img.is
 
     <div id="editor">
       <div class="card ed-side">
+        <div id="ed-docbanner" class="ed-docbanner" hidden></div>
         <div class="field"><span data-i18n="name">Nom</span><input type="text" id="ed-name"></div>
         <div class="row">
           <label class="field"><span data-i18n="level">Nivell</span><select id="ed-level"><option value="1" data-i18n="lvl1">Fàcil</option><option value="2" data-i18n="lvl2">Mitjà</option><option value="3" data-i18n="lvl3">Difícil</option></select></label>
@@ -401,6 +403,7 @@ var t=setInterval(function(){var l=document.getElementById("loading");if(!img.is
         <h3 data-i18n="cuts">Talls</h3>
         <ul class="cutlist" id="ed-cutlist"></ul>
         <hr class="sep">
+        <label class="check" id="ed-alsolib-wrap" hidden><input type="checkbox" id="ed-alsolib"><span data-i18n="rpEditAlsoLib">Desar-la també a la biblioteca</span></label>
         <div class="row"><button class="btn" id="ed-back" data-i18n="back">Tornar</button><button class="btn primary" id="ed-save" data-i18n="save">Desar</button></div>
       </div>
       <div class="card" id="ed-canvas-wrap">
@@ -476,7 +479,7 @@ var t=setInterval(function(){var l=document.getElementById("loading");if(!img.is
 </div></dialog>
 
 <!-- variants dialog -->
-<div id="rp-ctx" class="ctxmenu"><button type="button" data-act="similar">🎲 <span data-i18n="rpSwapSimilar">Canviar per una de semblant</span></button><button type="button" data-act="lib">📚 <span data-i18n="rpSwapLib">Triar una peça de la biblioteca</span></button></div>
+<div id="rp-ctx" class="ctxmenu"><button type="button" data-act="similar">🎲 <span data-i18n="rpSwapSimilar">Canviar per una de semblant</span></button><button type="button" data-act="lib">📚 <span data-i18n="rpSwapLib">Triar una peça de la biblioteca</span></button><button type="button" data-act="edit">✏️ <span data-i18n="rpEditHere">Editar aquesta peça</span></button></div>
 <dialog id="dlg-rpswap"><div class="dlg" style="min-width:min(560px,90vw)">
   <h2 data-i18n="rpSwapTitle">Tria la peça nova</h2>
   <div id="rpswap-list" class="rpswap"></div>
@@ -1668,7 +1671,14 @@ function closeEditor(force){
   closeCutPanel();
   $('#editor').classList.remove('on'); $('#pieces-lib').style.display = '';
   ED.piece = null; ED.dirty = false;
+  $('#ed-docbanner').hidden = true; $('#ed-alsolib-wrap').hidden = true; $('#ed-save').textContent = t('save');
   renderPieces();
+  const tg = ED.docTarget; ED.docTarget = null;
+  if (tg){
+    // es torna al document, al mateix lloc on era
+    const d = state.docs.find(x => x.id === tg.docId);
+    if (d){ curDoc = d; showTab('doc'); requestAnimationFrame(() => window.scrollTo(0, tg.scroll)); }
+  }
   return true;
 }
 function bindEditor(){
@@ -1718,6 +1728,14 @@ function bindEditor(){
   $('#ed-back').onclick = () => closeEditor(false);
   $('#ed-save').onclick = async () => {
     const p = ED.piece; if (!p.name.trim()) p.name = t('untitledPiece');
+    if (ED.docTarget){
+      // peça d'un document: torna al seu lloc (i, si es vol, també a la biblioteca)
+      const tg = ED.docTarget, d = state.docs.find(x => x.id === tg.docId);
+      if (!p.cubes.length || !getGeo(p)) return toast(t('rpEditEmpty'));
+      if (d && d.rp && d.rp.plan){ rpSlot(d.rp.plan, tg.ref).set(rpCore(p)); await saveDoc(d); }
+      if ($('#ed-alsolib').checked) await savePiece({ ...clone(p), id: uid() });
+      ED.dirty = false; toast(t('saved')); closeEditor(true); return;
+    }
     await savePiece(clone(p)); ED.dirty = false; toast(t('saved')); closeEditor(true);
   };
 }
@@ -2521,6 +2539,12 @@ Object.assign(T, {
   levelDone:['Nivell canviat','Nivel cambiado','Nivel cambiado'],
   docsNoLevel:["{n} no són automàtics i no tenen nivell",'{n} no son automáticos y no tienen nivel','{n} non son automáticos e non teñen nivel'],
   rpHintsAll:['Posar-les a tot','Ponerlas en todo','Poñelas en todo'], rpHintsNone:['Treure-les de tot','Quitarlas de todo','Quitalas de todo'],
+  rpEditHere:['Editar aquesta peça','Editar esta pieza','Editar esta peza'],
+  rpDocPiece:['Peça del document','Pieza del documento','Peza do documento'],
+  rpEditBanner:["Estàs editant una peça de «{d}». En desar, es canviarà al document.",'Estás editando una pieza de «{d}». Al guardar, se cambiará en el documento.','Estás editando unha peza de «{d}». Ao gardar, cambiarase no documento.'],
+  rpEditSave:['Desar al document','Guardar en el documento','Gardar no documento'],
+  rpEditAlsoLib:['Desar-la també a la biblioteca','Guardarla también en la biblioteca','Gardala tamén na biblioteca'],
+  rpEditEmpty:['La peça és buida.','La pieza está vacía.','A peza está baleira.'],
   rpHints:['Pistes als exercicis (fletxes i noms de les vistes)','Pistas en los ejercicios (flechas y nombres de las vistas)','Pistas nos exercicios (frechas e nomes das vistas)'],
   rpHintsHelp:["Marca els temes on vols que els exercicis diguin quina vista és cadascuna (fletxes i noms).",'Marca los temas en los que quieres que los ejercicios digan qué vista es cada una (flechas y nombres).','Marca os temas nos que queres que os exercicios digan que vista é cada unha (frechas e nomes).'],
   rpColViews:['Les vistes per colors','Las vistas por colores','As vistas por cores'],
@@ -2730,12 +2754,25 @@ function rpSimilar(plan, slot, n = 3){
 let rpSwap = null; // { ref, slot, mode: 'similar' | 'lib', options }
 function rpOpenSwap(mode){
   const plan = curDoc && curDoc.rp && curDoc.rp.plan; if (!plan || !rpSwap) return;
+  if (mode === 'edit') return rpEditInEditor(plan, rpSwap.ref);
   rpSwap.mode = mode; rpSwap.slot = rpSlot(plan, rpSwap.ref);
   $('#rpswap-more').style.display = mode === 'similar' ? '' : 'none';
   const dlg = $('#dlg-rpswap'); if (!dlg.open) dlg.showModal();
   if (mode === 'lib'){ rpSwap.options = state.pieces.map(p => rpCore(p)); rpSwap.names = state.pieces.map(p => p.name); rpRenderSwap(); return; }
   $('#rpswap-list').innerHTML = `<p class="muted">${esc(t('rpBusy'))}</p>`;
   setTimeout(() => { rpSwap.options = rpSimilar(plan, rpSwap.slot); rpSwap.names = null; rpRenderSwap(); }, 30);
+}
+// Editar a mà una peça del document amb l'editor 3D; en desar, torna al seu lloc del document
+function rpEditInEditor(plan, ref){
+  const src = rpSlot(plan, ref).get(); if (!src) return;
+  const mx = k => Math.max(0, ...src.cubes.map(c => c[k] + 1));
+  const piece = { ...newPiece(), name: t('rpDocPiece'), level: src.level || 2, cubes: clone(src.cubes), cuts: clone(src.cuts),
+    N: Math.min(6, Math.max(2, src.N || 0, mx(0), mx(1))), H: Math.min(6, Math.max(2, src.H || 0, mx(2))) };
+  ED.docTarget = { docId: curDoc.id, ref, scroll: window.scrollY };
+  showTab('pieces'); openEditor(piece);
+  $('#ed-docbanner').hidden = false; $('#ed-docbanner').textContent = t('rpEditBanner').replace('{d}', curDoc.title || t(docKind(curDoc)));
+  $('#ed-alsolib-wrap').hidden = false; $('#ed-alsolib').checked = false;
+  $('#ed-save').textContent = t('rpEditSave');
 }
 function rpRenderSwap(){
   const o = rpSwap.options;
