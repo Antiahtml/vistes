@@ -53,9 +53,23 @@ Per actualitzar-la, torna a pujar els fitxers que hagin canviat i substitueix el
   canvi d'ordinador o compartir peces amb un company) i tornar-les a importar.
 - Si s'esborren les dades de navegació del lloc, es perd el que no s'hagi exportat.
 
+## Identitat visual
+
+La interfície té estil «llibreta quadriculada» amb píxels: el panda és el logo (també a la pestanya
+del navegador i girant a la pantalla de càrrega), la tipografia és **DotGothic16** (Google Fonts) i la
+quadrícula del fons és turquesa al 15 %. Colors: tinta `#1d1b19`, paper `#fdfcf8`, turquesa `#2ec4b6`
+i daurat `#f4c542`.
+
+Les **fitxes, exàmens i dossiers** (el que s'imprimeix) **no canvien**: segueixen amb Helvetica/Arial.
+
+Les imatges del panda van dins d'`index.html`, així que la carpeta `A_cute_cool_anthropomorp-Idle`
+no cal pujar-la a GitHub. Per canviar la intensitat de la quadrícula, edita `--grid` a l'inici de
+l'estil d'`index.html` (l'últim número és l'opacitat: `.15` = 15 %).
+
 ## Requisits
 
-Cal connexió a internet: el motor 3D (Three.js i Manifold) es carrega des de jsDelivr.
+Cal connexió a internet: el motor 3D (Three.js i Manifold) es carrega des de jsDelivr i la
+tipografia des de Google Fonts.
 
 ## Provar-la a l'ordinador
 

@@ -1,0 +1,36 @@
+{
+  "group_id": "08079578-0405-4215-8473-65969cb7942e",
+  "states": [
+    {
+      "character": {
+        "id": "f0c93455-c64a-452d-81a9-0ca9fe6ba1cb",
+        "name": "Idle",
+        "prompt": "A cute, cool anthropomorphic panda with an oversized, rounded head and a compact body, featuring chibi-style proportions. The panda has two large, round black ears, a warm ivory-white face, distinctive black patches around the eyes, a small black nose, rounded cheeks, and a subtle, confident smile.\n\nHe wears oversized round sunglasses with thin golden metallic frames, dark black lenses, and small white geometric reflections. The glasses have a golden bridge and visible golden side arms. His head is slightly turned to one side, giving him a relaxed, charismatic attitude.\n\nHe wears a black leather biker jacket with wide triangular lapels, silver metallic buttons, golden zippers, and dark charcoal-gray highlights. Underneath the jacket, he wears a plain black T-shirt.\n\nAround his neck hangs a thin silver chain with a rectangular black USB flash drive as a pendant. The flash drive features a white USB symbol on its front and an exposed silver USB-A connector with two small black rectangular holes.\n\nThe character combines retro computer culture, hacker aesthetics, geek personality, and classic rock-and-roll fashion. His appearance is friendly, mischievous, confident, and stylish rather than aggressive.\n\nThe color palette consists primarily of ivory white, deep black, charcoal gray, silver, golden yellow, and subtle warm beige shadows.\n\nBust-length portrait, showing the entire head, shoulders, upper chest, jacket lapels, and USB necklace. Slight three-quarter view, strong recognizable silhouette, balanced proportions, and a solid turquoise background.",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-26T22:44:34.159284+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-26T22:49:19.547127"
+}
